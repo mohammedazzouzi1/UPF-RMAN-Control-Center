@@ -1,0 +1,32 @@
+-- Boutique : un tablespace dedie, un proprietaire sans connexion, quatre tables liees par des cles.
+-- Taille fixee apres mesure (voir docs/16_DONNEES.md). FORCE LOGGING : chaque changement est dans le redo.
+WHENEVER SQLERROR EXIT FAILURE
+ALTER SESSION SET CONTAINER = XEPDB1;
+CREATE TABLESPACE tbs_ventes DATAFILE '/opt/oracle/oradata/XE/XEPDB1/ventes01.dbf' SIZE 200M FORCE LOGGING;
+CREATE USER boutique NO AUTHENTICATION DEFAULT TABLESPACE tbs_ventes QUOTA UNLIMITED ON tbs_ventes;
+CREATE OR REPLACE DIRECTORY donnees_v3 AS '/labo/donnees';
+
+CREATE TABLE boutique.sessions (session_id NUMBER PRIMARY KEY, debut DATE NOT NULL, scn NUMBER NOT NULL);
+CREATE TABLE boutique.imports (lot CHAR(1) PRIMARY KEY CHECK (lot IN ('A','B','C')), session_id NUMBER NOT NULL REFERENCES boutique.sessions,
+  heure DATE NOT NULL, scn NUMBER NOT NULL, scn_fin NUMBER, clients NUMBER NOT NULL, produits NUMBER NOT NULL, factures NUMBER NOT NULL, lignes NUMBER NOT NULL);
+CREATE TABLE boutique.clients (client_id NUMBER(6) PRIMARY KEY, pays VARCHAR2(40) NOT NULL, lot CHAR(1) NOT NULL);
+CREATE TABLE boutique.produits (code VARCHAR2(20) PRIMARY KEY, description VARCHAR2(60), lot CHAR(1) NOT NULL);
+CREATE TABLE boutique.factures (numero VARCHAR2(10) PRIMARY KEY, date_facture DATE NOT NULL, client_id NUMBER(6) REFERENCES boutique.clients,
+  pays VARCHAR2(40) NOT NULL, genre VARCHAR2(12) NOT NULL CHECK (genre IN ('VENTE','ANNULATION','AJUSTEMENT')), lot CHAR(1) NOT NULL);
+-- ligne_id = numero de ligne du classeur officiel : identifiant stable, les repetitions sont conservees.
+CREATE TABLE boutique.lignes (ligne_id NUMBER(7) PRIMARY KEY, numero VARCHAR2(10) NOT NULL REFERENCES boutique.factures, code VARCHAR2(20) NOT NULL REFERENCES boutique.produits,
+  description VARCHAR2(60), quantite NUMBER(7) NOT NULL CHECK (quantite <> 0), date_ligne DATE NOT NULL, prix NUMBER(10,3) NOT NULL,
+  montant NUMBER(14,3) GENERATED ALWAYS AS (quantite * prix) VIRTUAL);
+CREATE INDEX boutique.lignes_facture ON boutique.lignes (numero);
+
+-- Fichiers des lots, lus sur place. REJECT LIMIT 0 : une seule ligne refusee arrete tout.
+CREATE TABLE boutique.ext_clients (client_id NUMBER, pays VARCHAR2(40)) ORGANIZATION EXTERNAL (TYPE ORACLE_LOADER DEFAULT DIRECTORY donnees_v3
+  ACCESS PARAMETERS (RECORDS DELIMITED BY '\n' CHARACTERSET AL32UTF8 NOLOGFILE NOBADFILE NODISCARDFILE FIELDS TERMINATED BY '|' NOTRIM MISSING FIELD VALUES ARE NULL) LOCATION ('A_clients.csv')) REJECT LIMIT 0;
+CREATE TABLE boutique.ext_produits (code VARCHAR2(20), description VARCHAR2(60)) ORGANIZATION EXTERNAL (TYPE ORACLE_LOADER DEFAULT DIRECTORY donnees_v3
+  ACCESS PARAMETERS (RECORDS DELIMITED BY '\n' CHARACTERSET AL32UTF8 NOLOGFILE NOBADFILE NODISCARDFILE FIELDS TERMINATED BY '|' NOTRIM MISSING FIELD VALUES ARE NULL) LOCATION ('A_produits.csv')) REJECT LIMIT 0;
+CREATE TABLE boutique.ext_factures (numero VARCHAR2(10), date_facture VARCHAR2(19), client_id VARCHAR2(10), pays VARCHAR2(40), genre VARCHAR2(12), lot CHAR(1)) ORGANIZATION EXTERNAL (TYPE ORACLE_LOADER DEFAULT DIRECTORY donnees_v3
+  ACCESS PARAMETERS (RECORDS DELIMITED BY '\n' CHARACTERSET AL32UTF8 NOLOGFILE NOBADFILE NODISCARDFILE FIELDS TERMINATED BY '|' NOTRIM MISSING FIELD VALUES ARE NULL) LOCATION ('A_factures.csv')) REJECT LIMIT 0;
+CREATE TABLE boutique.ext_lignes (ligne_id NUMBER, numero VARCHAR2(10), code VARCHAR2(20), description VARCHAR2(60), quantite NUMBER, date_ligne VARCHAR2(19), prix VARCHAR2(20)) ORGANIZATION EXTERNAL (TYPE ORACLE_LOADER DEFAULT DIRECTORY donnees_v3
+  ACCESS PARAMETERS (RECORDS DELIMITED BY '\n' CHARACTERSET AL32UTF8 NOLOGFILE NOBADFILE NODISCARDFILE FIELDS TERMINATED BY '|' NOTRIM MISSING FIELD VALUES ARE NULL) LOCATION ('A_lignes.csv')) REJECT LIMIT 0;
+INSERT INTO boutique.sessions SELECT 1, SYSDATE, dbms_flashback.get_system_change_number FROM dual;
+COMMIT;

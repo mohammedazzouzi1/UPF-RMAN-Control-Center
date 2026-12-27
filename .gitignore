@@ -1,0 +1,54 @@
+# secrets et configuration locale
+.env
+*.env
+!.env.example
+data/
+MOT_DE_PASSE_ADMIN.txt
+*.pem
+*.key
+*.pfx
+# dependances et caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+wheels/
+# donnees Oracle et sauvegardes
+*.dbf
+*.bkp
+*.ctl
+*.PANNE
+oradata/
+fra/
+*.tar
+*.dmp
+# journaux et resultats d'execution
+journaux/*
+!journaux/.gitkeep
+resultats/*
+!resultats/.gitkeep
+*.log
+captures/
+tests/resultats*.jsonl
+tests/execution*.txt
+tests/terminal_interactif.txt
+# archives et fichiers personnels
+*.zip
+_restauration/
+CLAUDE_RESUME.md
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# donnees V3 : la source officielle (CC BY 4.0) est fournie, les lots sont recalcules
+!donnees/source/online_retail.zip
+donnees/lots/
+tests/resultats_entreprise.jsonl
+
+# liste privee utilisee par les tests
+tests/noms_interdits.txt

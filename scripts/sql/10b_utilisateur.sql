@@ -1,0 +1,4 @@
+WHENEVER SQLERROR EXIT FAILURE
+ALTER SESSION SET CONTAINER = XEPDB1;
+CREATE USER rman_demo NO AUTHENTICATION DEFAULT TABLESPACE tbs_rman QUOTA UNLIMITED ON tbs_rman;
+SELECT username, default_tablespace, authentication_type FROM dba_users WHERE username = 'RMAN_DEMO';

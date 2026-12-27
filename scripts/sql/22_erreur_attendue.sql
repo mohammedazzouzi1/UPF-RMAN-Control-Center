@@ -1,0 +1,5 @@
+-- ERREUR VOULUE : Oracle ne trouve plus le fichier.
+WHENEVER SQLERROR CONTINUE
+ALTER SESSION SET CONTAINER = XEPDB1;
+ALTER TABLESPACE tbs_rman ONLINE;
+SELECT * FROM rman_demo.clients;
