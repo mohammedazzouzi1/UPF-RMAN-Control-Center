@@ -1,0 +1,27 @@
+# Laboratoire RMAN local et independant.  JAMAIS "docker compose down -v" : cela efface la base et les sauvegardes.
+name: ${COMPOSE_PROJECT_NAME:-upf_rman_v3}
+services:
+  oracle:
+    image: container-registry.oracle.com/database/express:21.3.0-xe
+    container_name: ${RMAN_CONTAINER:-RMAN_G4_V3}
+    hostname: rman-g4-v3
+    ports:
+      - "127.0.0.1:${ORACLE_PORT:-1523}:1521"
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:?Lancez INSTALL.ps1 pour creer le fichier .env}
+      ORACLE_CHARACTERSET: AL32UTF8
+      TZ: Africa/Casablanca
+    volumes:
+      - oradata:/opt/oracle/oradata
+      - fra:/opt/oracle/fra
+      - ./scripts:/labo/scripts:ro
+      - ./donnees/lots:/labo/donnees:ro
+      - ./journaux:/labo/journaux
+      - ./resultats:/labo/resultats
+    shm_size: "1g"
+    mem_limit: "3g"
+    restart: "no"
+    stop_grace_period: 2m
+volumes:
+  oradata:
+  fra:

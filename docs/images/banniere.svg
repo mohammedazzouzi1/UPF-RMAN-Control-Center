@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="RMAN Control Center">
+  <rect width="1200" height="300" rx="24" fill="#17161a"/><rect width="14" height="300" fill="#C74634"/>
+  <g fill="none" stroke="#C74634" stroke-width="10"><ellipse cx="140" cy="90" rx="62" ry="24"/><path d="M78 90v120c0 13 28 24 62 24s62-11 62-24V90M78 150c0 13 28 24 62 24s62-11 62-24"/></g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="250" y="130" font-size="64" font-weight="800" fill="#fff">RMAN Control Center</text>
+    <text x="252" y="180" font-size="30" fill="#e4e4e7">Sauvegarde et restauration Oracle avec RMAN</text>
+    <text x="252" y="230" font-size="22" fill="#a1a1aa">UPF · Groupe 4 · Atelier 1</text>
+  </g>
+</svg>

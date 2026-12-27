@@ -1,0 +1,38 @@
+@import '@fontsource-variable/inter';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-size: 16px; --g1: #2a78d6; --g2: #4a3aa7; --g3: #eb6834; }
+:root.dark { --g1: #4aa3f0; --g2: #7a62d8; --g3: #d95926; }
+html.presentation { font-size: clamp(14px, min(1.15vw, 2vh), 22px); }
+body { @apply bg-[#f4f5f7] text-anthracite antialiased dark:bg-[#131316] dark:text-zinc-100; font-feature-settings: 'cv05', 'tnum'; }
+
+@layer components {
+  .carte { @apply rounded-2xl border border-zinc-200/80 bg-white p-5 shadow-carte dark:border-zinc-700/60 dark:bg-[#1f1e22]; }
+  .titre { @apply flex items-center gap-2 text-[0.8rem] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400; }
+  .doux { @apply text-zinc-600 dark:text-zinc-400; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold shadow-sm outline-none transition-all duration-150 hover:-translate-y-px hover:border-oracle hover:text-oracle focus-visible:ring-2 focus-visible:ring-oracle/60 active:translate-y-0 disabled:pointer-events-auto disabled:cursor-not-allowed disabled:translate-y-0 disabled:border-dashed disabled:opacity-50 disabled:shadow-none disabled:hover:border-zinc-300 disabled:hover:text-inherit dark:border-zinc-600 dark:bg-zinc-800 dark:hover:border-oracle-clair dark:hover:text-oracle-clair; }
+  .btn-rouge { @apply btn border-oracle bg-oracle text-white hover:border-oracle-fonce hover:bg-oracle-fonce hover:text-white disabled:hover:border-oracle disabled:hover:text-white dark:border-oracle dark:bg-oracle dark:hover:text-white; }
+  .puce { @apply inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold transition; }
+  .puce-on { @apply puce border-oracle bg-oracle text-white; }
+  .puce-off { @apply puce border-zinc-300 bg-white hover:border-oracle dark:border-zinc-600 dark:bg-zinc-800; }
+  .champ { @apply w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-oracle focus:ring-2 focus:ring-oracle/30 dark:border-zinc-600 dark:bg-zinc-900; }
+  .console { @apply overflow-auto rounded-xl border border-black/10 bg-[#17161a] p-4 font-mono text-[0.84rem] leading-relaxed text-zinc-100 dark:border-zinc-700; white-space: pre; }
+  table.tableau { @apply w-full text-left text-[0.95rem]; }
+  table.tableau th { @apply sticky top-0 border-b border-zinc-200 bg-white px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:border-zinc-700 dark:bg-[#1f1e22] dark:text-zinc-400; }
+  table.tableau td { @apply border-b border-zinc-100 px-3 py-2.5 dark:border-zinc-800; }
+}
+.console.replie { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* En présentation, la police de la sortie s'adapte à la largeur : un tableau SQL*Plus de 72 colonnes tient toujours en entier. */
+.sortie { container-type: inline-size; }
+html.presentation .sortie .console { font-size: clamp(0.72rem, calc((100cqw - 3.2rem) / 43), 1.1rem); line-height: 1.45; }
+.apparition { animation: apparition .28s ease-out; }
+@keyframes apparition { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0% { background: rgb(16 185 129 / .35) } 100% { background: transparent } }
+.alerte { animation: alerte 1.8s ease-in-out 3; }
+@keyframes alerte { 50% { box-shadow: 0 0 0 8px rgb(199 70 52 / .18) } }
+.flux { stroke-dasharray: 9 9; animation: flux .7s linear infinite; }
+@keyframes flux { to { stroke-dashoffset: -18 } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
