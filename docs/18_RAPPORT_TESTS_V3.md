@@ -23,6 +23,18 @@ Le projet a été extrait d'un ZIP dans un dossier neuf, avec des espaces dans l
 | Installation dans un dossier neuf, image Oracle déjà téléchargée | 8 min 6 s |
 | `DEMARRER_APPLICATION.bat`, `ARRETER_APPLICATION.bat`, lancés par la même action Windows qu'un double-clic | réussi, 8 s et 23 s |
 
+### Essai comme un visiteur
+Le ZIP de la release publique a été téléchargé sans compte GitHub, extrait dans un dossier neuf, puis installé en suivant le README.
+
+| Étape du README | Résultat |
+|---|---|
+| ZIP téléchargé, identique à l'original (SHA-256) | oui |
+| `INSTALLER.bat`, lancé par la même action Windows qu'un double-clic | réussi en 8 min 3 s |
+| `DEMARRER_APPLICATION.bat` | interface ouverte en 6 s, mot de passe créé |
+| Tests isolés, puis mode Entreprise complet sur cette installation | 92 sur 92, puis 97 sur 97 |
+
+Deux différences avec un vrai visiteur : c'est le même PC, avec Docker, Python et l'image Oracle déjà installés, et les noms et ports ont été changés dans `.env.example`, car d'autres laboratoires existaient déjà.
+
 ### Détail du mode Entreprise
 | Série | Vérifications | Contenu |
 |---|---|---|
