@@ -2,7 +2,7 @@
 
 # Sauvegarde et restauration Oracle avec RMAN
 
-![Oracle](https://img.shields.io/badge/Oracle-21c_XE-C74634) ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED) ![Python](https://img.shields.io/badge/Python-FastAPI-3776AB) ![React](https://img.shields.io/badge/React-TypeScript-61DAFB) ![Tailwind](https://img.shields.io/badge/Tailwind-CSS-06B6D4) ![Données](https://img.shields.io/badge/Données-CC_BY_4.0-2E7D32)
+![Oracle 21c XE, Docker Compose, Python FastAPI, React TypeScript, Tailwind CSS, données CC BY 4.0](docs/images/badges.svg)
 
 **UPF · Groupe 4 · Atelier 1** — version 3.0
 
@@ -63,10 +63,15 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 | Fenêtre RMAN | `OUVRIR_RMAN.bat` | |
 
 ## Faire la démonstration
+**Avant la panne**
 ```mermaid
 flowchart LR
-  A[Lot A<br>déc. 2010 - oct. 2011] --> N0[Niveau 0] --> B[Lot B<br>novembre] --> N1[Niveau 1] --> C[Lot C<br>décembre<br>facture 581587] --> P[Panne]
-  P --> R[RESTORE<br>niveau 0] --> V[RECOVER<br>niveau 1 + journaux] --> O[ONLINE] --> K[Comparer<br>541 909 lignes]
+  A[Lot A<br>jusqu'à octobre] --> N0[Niveau 0] --> B[Lot B<br>novembre] --> N1[Niveau 1] --> C[Lot C<br>facture 581587]
+```
+**Après la panne**
+```mermaid
+flowchart LR
+  P[Fichier perdu] --> R[RESTORE<br>niveau 0] --> V[RECOVER<br>niveau 1 + journaux] --> O[ONLINE] --> K[Comparer<br>541 909 lignes]
 ```
 
 1. **Nouvelle démonstration**, puis bouton **Présentation**. Touches ← → pour les étapes, **1 2 3** pour les vues, **Échap** pour quitter.
