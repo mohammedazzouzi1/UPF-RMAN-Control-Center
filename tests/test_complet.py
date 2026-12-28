@@ -1,5 +1,5 @@
 """Tests reels du scenario pedagogique (six clients) de RMAN Control Center (vrai navigateur Edge, vraie base). Usage : python tests/test_complet.py [a b c d e f g]"""
-import json, os, re, subprocess, sys, time, urllib.request, urllib.error
+import datetime, json, os, re, subprocess, sys, time, urllib.request, urllib.error
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -365,7 +365,7 @@ def serie_v2(page):
     page.keyboard.press('Escape')
     aller(page, 'recuperation'); noter(s, 'pas de succes affiche apres reinitialisation', page.locator('[data-succes]').count() == 0)
     # aucun nom de membre dans l'interface : seules les mentions Groupe 4, UPF et Atelier 1 sont permises
-    membre = re.compile((WEB / 'tests' / 'noms_interdits.txt').read_text(encoding='utf-8').strip() if (WEB / 'tests' / 'noms_interdits.txt').exists() else '(?!)', re.I)     # liste locale, jamais publiee; vus = []
+    membre = re.compile((WEB / 'tests' / 'noms_interdits.txt').read_text(encoding='utf-8').strip() if (WEB / 'tests' / 'noms_interdits.txt').exists() else '(?!)', re.I); vus = []     # liste locale, jamais publiee
     catalogue = page.request.get(URL + '/api/catalogue').text()
     noter(s, 'aucun nom de membre envoye par le serveur', not membre.search(catalogue) and '"qui"' not in catalogue)
     for nom in ('tableau', 'clients', 'sauvegardes', 'panne', 'recuperation', 'commandes'):
@@ -507,7 +507,7 @@ def serie_v22(page):
     affiche = f'{d} s' if d < 60 else f'{d // 60} min {d % 60} s'
     noter(s, 'chronometre affiche : detection -> verification, sans marge', affiche in txt and 'depuis la détection' in txt, (affiche, txt[-200:]))
     # donnees modifiees apres la verification
-    heure = e['verification']['heure']
+    brute = e['verification']['heure']; heure = str(datetime.datetime.fromisoformat(brute) - datetime.timedelta(minutes=e.get('decalage') or 0))      # V3.1 : l'ecran montre l'heure du PC
     for nom, requete, attendu in (('nom change', "update rman_demo.clients set nom='Autre' where id=3;", '5 lignes identiques sur 6'), ('client supprime', 'delete from rman_demo.clients where id=6;', '4 lignes identiques sur 6')):
         sql(requete, 'commit;'); expect(page.locator('[data-modifie]')).to_contain_text(attendu, timeout=15000)
         noter(s, f'{nom} : avertissement et comparaison actuelle', page.locator('[data-succes]').count() == 0 and heure[11:] in page.locator('[data-modifie]').inner_text())
@@ -517,7 +517,7 @@ def serie_v22(page):
     aller(page, 'presentation'); page.locator('[data-pas="16"]').click(); c = page.locator('[data-conclusion]').inner_text()
     noter(s, 'etape 16 : donnees modifiees signalees', 'Données modifiées' in c and '4 lignes identiques sur 6' in c and '6 rows selected' not in page.locator('[data-verification-finale]').inner_text(), c)
     sql("update rman_demo.clients set nom='Yassine' where id=3;", "insert into rman_demo.clients values (6,'Nora','apres les sauvegardes');", 'commit;')
-    aller(page, 'recuperation'); expect(page.locator('[data-succes]')).to_be_visible(timeout=15000); noter(s, 'donnees remises : le bilan redevient valable', etat(page)['verification']['heure'] == heure)
+    aller(page, 'recuperation'); expect(page.locator('[data-succes]')).to_be_visible(timeout=15000); noter(s, 'donnees remises : le bilan redevient valable', etat(page)['verification']['heure'] == brute)
     # terminal : 4 clients, hors ligne puis en ligne sans rien perdre
     labo_('reinitialiser'); attendre(page, lambda e: e['phase'] == 'absent')
     labo_('10a_tablespace.sql', '10b_utilisateur.sql', '10c_table_clients.sql', '10d_clients_1_2.sql', '11_niveau0.rman', '12_clients_3_4.sql', '13_niveau1.rman')

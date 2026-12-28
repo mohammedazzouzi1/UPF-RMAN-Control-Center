@@ -31,9 +31,9 @@ Différentiel : depuis le dernier niveau 1 ou 0. Cumulatif : depuis le dernier n
 *Darija :* Différentiel mn akhir backup, cumulatif mn akhir niveau 0.
 
 ### À quoi sert la FRA ?
-Un dossier géré par Oracle pour les sauvegardes et journaux, avec une taille maximale.
+Un dossier géré par Oracle pour les sauvegardes et journaux, avec une taille maximale : 20 Go dans notre laboratoire.
 
-*Darija :* Blassa li fiha l-backups w l-archives, 3andha taille maximale.
+*Darija :* Blassa li fiha l-backups w l-archives, 3andha taille maximale : 20 Go.
 
 ### Que contient le control file ?
 La description de la base et le catalogue des sauvegardes RMAN.

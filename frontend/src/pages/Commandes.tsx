@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { History, Search, SquareTerminal, Terminal } from 'lucide-react'
 import { Badge, BadgeStatut, Commande, Copier, Entete, SensErreurs, useApp, useSession } from '../ui'
 import { Code, Sortie } from '../code'
+import { dateDe } from '../outils'
 
 const outils = [['', 'Tous'], ['SQL', 'SQL'], ['RMAN', 'RMAN'], ['SCRIPT', 'Docker']] as const
 const statuts = [['', 'Tous les statuts'], ['réussie', 'Réussies'], ['échec', 'En échec'], ['en cours', 'En cours'], ['jamais', 'Pas encore exécutées']] as const
@@ -37,9 +38,9 @@ export default function Commandes() {
         <div className="mt-3 space-y-3"><p>{o.role}</p><Commande outil={o.outil} lignes={o.outil === 'SCRIPT' ? o.commandes.map(c => `docker exec ${catalogue.conteneur} ${c}`) : o.commandes} />
           <p className="text-sm"><b>Résultat attendu :</b> {o.attendu}</p>
           {dernier && attendue && <SensErreurs lignes={dernier.lignes} />}
-          <Sortie titre={'Résultat obtenu dans cette démonstration' + (dernier ? ` — ${dernier.debut}` : '')} lignes={dernier?.lignes ?? []} attendues={attendue} className="max-h-72" vide="Pas encore exécutée depuis l’application pendant cette démonstration." suivre={false} />
+          <Sortie titre={'Résultat obtenu dans cette démonstration' + (dernier ? ` — ${dateDe(dernier.debut)}` : '')} lignes={dernier?.lignes ?? []} attendues={attendue} className="max-h-72" vide="Pas encore exécutée depuis l’application pendant cette démonstration." suivre={false} />
           {!!anciens.length && <div data-historique={anciens.length}><div className="titre mb-1.5"><History size={15} />Historique : {anciens.length} exécution{anciens.length > 1 ? 's' : ''} plus ancienne{anciens.length > 1 ? 's' : ''}</div>
-            <div className="space-y-1.5">{anciens.slice(0, 12).map(a => <details key={a.id} className="rounded-xl border border-dashed border-zinc-300 px-3 py-2 dark:border-zinc-600"><summary className="cursor-pointer text-sm font-semibold">{a.debut} — {a.session != null && a.session === etat.session ? 'cette démonstration' : 'ancienne démonstration'} — {a.statut}</summary>
+            <div className="space-y-1.5">{anciens.slice(0, 12).map(a => <details key={a.id} className="rounded-xl border border-dashed border-zinc-300 px-3 py-2 dark:border-zinc-600"><summary className="cursor-pointer text-sm font-semibold">{dateDe(a.debut)} — {a.session != null && a.session === etat.session ? 'cette démonstration' : 'ancienne démonstration'} — {a.statut}</summary>
               <div className="mt-2"><Sortie titre="Ancien résultat" lignes={a.lignes} attendues={attendue} className="max-h-56" suivre={false} /></div></details>)}</div></div>}
         </div></details>
     })}{!visibles.length && <p className="carte doux text-center">Aucune commande ne correspond.</p>}</div>

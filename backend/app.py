@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import devise
+import direct
 import entreprise
 import labo
 from demo import guide_v3
@@ -20,6 +21,7 @@ import surveillance as sur
 PORT = int(labo.reglage('APP_PORT', '8323'))
 S = sur.Surveillance()
 X = ops.Executeur(S)
+D = X.direct = direct.Direct(S, X)
 SESSIONS: dict[str, float] = {}
 ECHECS: list[float] = []
 
@@ -27,6 +29,7 @@ ECHECS: list[float] = []
 @asynccontextmanager
 async def cycle(_):
     S.demarrer()
+    D.demarrer()
     yield
 
 
@@ -98,7 +101,7 @@ def instantane():
     e = S.etat
     courant = X.travail
     return dict(etat=e, travail=courant and dict(courant, lignes=courant['lignes'][-400:]),
-                empechements={k: ops.empechement(k, e) for k in ops.OPS})
+                empechements={k: ops.empechement(k, e) or D.bloque() for k in ops.OPS})
 
 
 @app.get('/api/catalogue', dependencies=[Depends(connecte)])
@@ -111,6 +114,11 @@ def etat():
     return instantane()
 
 
+@app.get('/api/direct', dependencies=[Depends(connecte)])
+def en_direct():
+    return D.etat
+
+
 @app.get('/api/journal', dependencies=[Depends(connecte)])
 def journal():
     return X.journal
@@ -119,7 +127,7 @@ def journal():
 @app.get('/api/flux', dependencies=[Depends(connecte)])
 async def flux(req: Request):
     async def generer():
-        vu, battement = -1, 0.0
+        vu, battement, vu_direct = -1, 0.0, -1
         while not await req.is_disconnected():
             if S.version != vu:
                 vu = S.version
@@ -127,7 +135,10 @@ async def flux(req: Request):
             elif time.time() - battement > 10:
                 battement = time.time()
                 yield ': ok\n\n'
-            await asyncio.sleep(0.3)
+            if D.version != vu_direct:                       # releve de la sonde, environ une fois par seconde
+                vu_direct = D.version
+                yield 'event: direct\ndata: %s\n\n' % json.dumps(D.etat, ensure_ascii=False)
+            await asyncio.sleep(0.2)
     return StreamingResponse(generer(), media_type='text/event-stream', headers={'Cache-Control': 'no-store'})
 
 

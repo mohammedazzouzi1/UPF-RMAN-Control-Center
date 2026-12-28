@@ -9,7 +9,7 @@ flowchart LR
 
 ## Le plus simple : le ZIP
 1. Ouvrir la page du dépôt, puis **Releases** à droite (ou le lien de téléchargement du [README](../README.md)).
-2. Télécharger `UPF-RMAN-Control-Center_V3.0.zip`.
+2. Télécharger `UPF-RMAN-Control-Center_V3.1.zip`.
 3. Clic droit → **Propriétés** → cocher **Débloquer** → OK.
 4. Clic droit → **Extraire tout**.
 

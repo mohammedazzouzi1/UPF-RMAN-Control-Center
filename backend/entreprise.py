@@ -1,6 +1,7 @@
 """Mode Entreprise : boutique en ligne (donnees UCI Online Retail). Lecture reelle d'Oracle et operations fixes."""
 import json, re, time
 import datetime as dt
+from pathlib import Path
 import devise, labo, preuves, preuves_v3 as pv
 from session import ErreurOracle
 
@@ -10,6 +11,7 @@ MEMOIRE, IDENTITE = labo.DATA / 'etat_v3.json', labo.DATA / 'identite_v3.json'
 RESULTATS = labo.WEB / 'resultats' / 'v3'
 MANIFESTE = labo.WEB / 'donnees' / 'lots' / 'manifeste.json'
 TEMOIN = '581587'
+DISQUE_MINI = 3                                 # Go libres sur le PC, en plus de la limite de la FRA
 SQL_TEMOIN = ("SELECT numero, COUNT(*) AS lignes, SUM(montant) AS montant_gbp, ROUND(SUM(montant) * %s, 2) AS montant_mad "
               "FROM boutique.lignes WHERE numero = '%s' GROUP BY numero;" % (devise.TAUX['taux'], TEMOIN))
 D = "to_char(%s,'YYYY-MM-DD HH24:MI:SS')"
@@ -27,6 +29,14 @@ def _json(f):
         return None
 
 
+def dossier_resultats(montages):
+    """Dossier reellement monte dans le conteneur : la V3.1 suit aussi un laboratoire installe depuis une autre copie du projet."""
+    source = next((m['Source'] for m in montages if m['Destination'] == '/labo/resultats'), '')
+    d = re.match(r'^(?:/run/desktop/mnt/host|/host_mnt)/([a-z])/(.*)$', source)
+    chemin = Path('%s:/%s' % (d[1].upper(), d[2]) if d else source) if source else None
+    return chemin / 'v3' if chemin and chemin.is_dir() else labo.WEB / 'resultats' / 'v3'
+
+
 def identite_docker():
     """Vrai seulement si le conteneur et ses deux volumes appartiennent au projet V3 regle dans .env."""
     projet = labo.reglage('COMPOSE_PROJECT_NAME', 'upf_rman_v3')
@@ -35,6 +45,8 @@ def identite_docker():
         return 'conteneur illisible'
     etiquettes, montages = (json.loads(x) for x in out.strip().split('\n')[:2])
     volumes = {m['Destination']: m.get('Name') for m in montages}
+    global RESULTATS
+    RESULTATS = dossier_resultats(montages)
     if etiquettes.get('com.docker.compose.project') != projet:
         return 'ce conteneur n’appartient pas au projet %s' % projet
     for chemin, nom in (('/opt/oracle/oradata', projet + '_oradata'), ('/opt/oracle/fra', projet + '_fra')):
@@ -238,6 +250,8 @@ def empechement(besoin, e):
     ok = lambda n: v['etapes'][n - 1]['statut'] == 'validee'
     panne = bool(v['panne'])
     fra = e.get('fra') or {}
+    if besoin in ('n0', 'n1') and e.get('disque_libre', 99) < DISQUE_MINI:
+        return 'Disque du PC presque plein (moins de %d Go libres) : sauvegarde refusée.' % DISQUE_MINI
     if besoin in ('n0', 'n1') and fra and fra['limite'] - fra['utilise'] < 6e8:
         return 'Zone de récupération presque pleine : sauvegarde refusée.'
     if besoin.startswith('lot_') and panne:

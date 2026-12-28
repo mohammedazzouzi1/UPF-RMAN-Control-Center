@@ -4,7 +4,12 @@ import { constatV3 } from './v3'
 /** Les donnees Oracle gardent leur orthographe d'origine (scripts valides) ; seul l'affichage est accentue. */
 export const accents = (s: string) => s.replace(/\bapres\b/g, 'après')
 export const nombre = (n: number) => n.toLocaleString('fr-FR')
-export const heureDe = (s?: string | null) => s ? s.slice(11) : '—'
+/** Écart entre l'horloge d'Oracle et l'heure du PC, en minutes, mesuré par le serveur. Les données gardent l'heure d'Oracle ; seul l'affichage est converti. */
+let decalage = 0
+export const reglerDecalage = (m?: number) => { if (m != null) decalage = m }
+export const ecartOracle = () => decalage
+export const dateDe = (s?: string | null) => !s ? '—' : !decalage ? s : new Date(Date.parse(s.replace(' ', 'T') + 'Z') - decalage * 60000).toISOString().slice(0, 19).replace('T', ' ')
+export const heureDe = (s?: string | null) => s ? dateDe(s).slice(11) : '—'
 export const secondes = (a?: string | null, b?: string | null) => a && b ? Math.max(0, (Date.parse(b.replace(' ', 'T')) - Date.parse(a.replace(' ', 'T'))) / 1000) : null
 export const duree = (s: number | null) => s == null ? '—' : s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`
 
@@ -27,7 +32,7 @@ export const avecJeux = (cmd: string, e: Etat) => cmd.replace('{JEUX}', e.jeux?.
 
 /** Faits lus maintenant dans Oracle pour une étape (utiles quand la commande a été tapée dans un terminal). */
 export function constat(n: number, e: Etat): [string, string][] {
-  if (e.scenario === 'entreprise') return constatV3(n, e)
+  if ((e.scenario ?? 'entreprise') === 'entreprise') return constatV3(n, e)
   const clients = e.clients ? e.clients.map(c => `${c.id} ${c.nom}`).join(' · ') : e.erreur_clients ?? 'table absente'
   const depuis = e.datafile?.cree ?? '9999'
   const sauvegarde = (tag: string) => {
@@ -55,7 +60,7 @@ export function constat(n: number, e: Etat): [string, string][] {
 export function prochaine(e: Etat, demo: EtapeDemo[]): string {
   if (!e.base || e.erreur) return 'Attendre que la base Oracle réponde.'
   const doute = e.etapes?.filter(x => x.statut === 'a_confirmer') ?? []
-  const v3 = e.scenario === 'entreprise'
+  const v3 = (e.scenario ?? 'entreprise') === 'entreprise'
   if (v3 && e.v3?.identite) return `Aucune action : ${e.v3.identite}.`
   if (v3 && e.v3?.bilan.modifie) return 'Données modifiées depuis la vérification : relancer la comparaison ou ouvrir une nouvelle démonstration.'
   if (v3 && !e.prochaine) return doute.length ? `Reprise vérifiée ; étape ${doute.map(x => x.numero).join(', ')} à confirmer.` : 'Reprise prouvée. Ouvrir une nouvelle démonstration pour recommencer.'

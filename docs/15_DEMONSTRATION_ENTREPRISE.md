@@ -23,6 +23,18 @@ flowchart LR
 ## Plan de 11 minutes environ
 Les temps ci-dessous sont des conseils pour parler et montrer. Ils n'ont pas encore été chronométrés avec des personnes : **répétez-les**. Le travail de la machine seul prend environ une minute et demie.
 
+**Conseil V3.1 :** garder la vue **Avant / après** (touche 2) sur le vidéoprojecteur et taper les commandes dans les terminaux. Le titre passe tout seul à l'étape suivante.
+
+| Étapes | Ce que le public doit regarder |
+|---|---|
+| 2 | la colonne **Niveau 0** se remplit : 431 673 lignes |
+| 3 et 4 | **En direct** passe à 516 384, puis la colonne **Niveau 0 + niveau 1** |
+| 5 | **Lot C** en orange : +25 525 lignes et 1 015 factures, dans aucune sauvegarde |
+| 8 à 10 | **En direct** devient « hors ligne », avec le chronomètre et les vraies erreurs ORA |
+| 11 et 12 | RESTORE, puis RECOVER ; le journal montre le niveau 1 appliqué et les journaux rejoués |
+| 13 | les valeurs reviennent dans **En direct** ; le lot C reste orange |
+| 14 | la **différence finale** affiche 0 et le lot C passe au vert |
+
 Trois façons de faire, au choix à chaque étape : bouton Web, terminal, ou les deux. L'écran suit le terminal tout seul, et une étape déjà faite d'un côté est refusée de l'autre.
 
 ## Étape 1 — Contrôler le laboratoire et le lot A

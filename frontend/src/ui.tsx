@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, ReactNode } from 'react'
 import { Loader2, Play, SquareTerminal, X, LucideIcon } from 'lucide-react'
 import type { Catalogue, Flux, Travail } from './types'
 import { Code, Copier, Sortie } from './code'
-import { raisonEtape, statutEtape } from './outils'
+import { dateDe, raisonEtape, statutEtape } from './outils'
 export { Copier } from './code'
 
 export type Ctx = Flux & { catalogue: Catalogue; manuel: boolean; journal: Travail[]; lancer: (cle: string) => void; signaler: (m: string) => void }
@@ -90,7 +90,7 @@ export function Journal({ cles, titre }: { cles: string[]; titre?: string }) {
       <h2 className="text-lg font-bold">{t.titre}</h2><BadgeStatut t={t} />
       {(etat.comparaison?.modifie || etat.v3?.bilan.modifie) && t.statut === 'réussie' && ['en_ligne', 'verifier_donnees', 'v3_en_ligne', 'v3_comparer'].includes(t.operation) && <Badge ton="orange">avant la modification des données</Badge>}
       {t.statut === 'en cours' && <Loader2 size={16} className="animate-spin text-oracle" />}
-      <span className="doux ml-auto text-sm">{t.debut}{t.duree != null && ` · ${t.duree} s`}{t.octets != null && ` · ${(t.octets / 1048576).toFixed(1)} Mo ajoutés`}</span>
+      <span className="doux ml-auto text-sm">{dateDe(t.debut)}{t.duree != null && ` · ${t.duree} s`}{t.octets != null && ` · ${(t.octets / 1048576).toFixed(1)} Mo ajoutés`}</span>
     </div>
     {voulue && <SensErreurs lignes={t.lignes} />}
     <Sortie lignes={t.lignes} attendues={['erreur', 'panne', 'v3_erreur'].includes(t.operation)} className="max-h-96" />

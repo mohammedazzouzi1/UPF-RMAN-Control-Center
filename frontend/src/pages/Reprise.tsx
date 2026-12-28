@@ -5,16 +5,16 @@ import AvantApres, { BilanV3 } from '../AvantApres'
 
 const POINTS: [string, number[], LucideIcon][] = [['Niveau 0', [2], Layers], ['Novembre', [3], ShoppingCart], ['Niveau 1', [4], SquareStack], ['Dernières ventes', [5], Archive], ['Référence', [6, 7], Camera], ['Panne', [9, 10], TriangleAlert], ['RESTORE', [11], RotateCcw], ['RECOVER', [12], FastForward], ['En ligne', [13], Power], ['Contrôle final', [14], ShieldCheck]]
 
-export function ChronologieV3() {
+export function ChronologieV3({ compact = false }: { compact?: boolean }) {
   const { etat: e } = useApp(), v = e.v3, p = v?.panne
   const heure: Record<string, string | null | undefined> = { 'Niveau 0': v?.jeux.find(j => j.niveau === 0)?.fin, 'Novembre': v?.imports?.B?.heure, 'Niveau 1': v?.jeux.filter(j => j.niveau === 1).pop()?.fin, 'Dernières ventes': v?.imports?.C?.heure, 'Référence': v?.reference?.heure, 'Panne': p?.perdu ? p.renomme ?? p.observe : null, 'RESTORE': p?.restore_fin, 'RECOVER': p?.recover_fin, 'En ligne': p?.perdu ? p.retour : null, 'Contrôle final': v?.verification?.heure }
   const etats = POINTS.map(([, n]) => { const s = n.map(x => statutEtape(x, e)); return s.every(x => x === 'validee') ? 'ok' : s.some(x => x === 'a_confirmer') ? 'doute' : 'attente' })
   const courante = etats.indexOf('attente')
   return <ol className="flex">{POINTS.map(([nom, , Icone], i) => { const s = etats[i], rouge = nom === 'Panne', fait = s !== 'attente'
-    return <li key={nom} data-point={nom} data-etat={s} className="relative flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center">
-      {i > 0 && <span className={`absolute right-1/2 top-6 h-1.5 w-full -translate-y-1/2 transition-colors duration-700 ${fait ? (rouge ? 'bg-oracle' : 'bg-emerald-500') : 'bg-zinc-200 dark:bg-zinc-700'}`} />}
-      <span className={`relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-[3px] transition-all duration-500 ${s === 'doute' ? 'border-amber-500 bg-amber-500 text-black' : s === 'ok' ? (rouge ? 'border-oracle bg-oracle text-white' : 'border-emerald-600 bg-emerald-600 text-white') : i === courante ? 'border-oracle bg-white text-oracle ring-4 ring-oracle/20 dark:bg-zinc-900' : 'border-zinc-300 bg-white text-zinc-400 dark:border-zinc-600 dark:bg-zinc-900'}`}>{s === 'ok' && !rouge ? <Check size={22} /> : <Icone size={22} />}</span>
-      <span className={`px-0.5 text-sm font-bold leading-tight ${fait || i === courante ? '' : 'doux'}`}>{nom}</span><span className="doux text-xs">{fait && heure[nom] ? heureDe(heure[nom]) : ' '}</span></li> })}</ol>
+    return <li key={nom} data-point={nom} data-etat={s} className={`relative flex min-w-0 flex-1 flex-col items-center text-center ${compact ? 'gap-0.5' : 'gap-1.5'}`}>
+      {i > 0 && <span className={`absolute right-1/2 ${compact ? 'top-3.5 h-1' : 'top-6 h-1.5'} w-full -translate-y-1/2 transition-colors duration-700 ${fait ? (rouge ? 'bg-oracle' : 'bg-emerald-500') : 'bg-zinc-200 dark:bg-zinc-700'}`} />}
+      <span className={`relative z-10 flex ${compact ? 'h-7 w-7' : 'h-12 w-12'} items-center justify-center rounded-full border-[3px] transition-all duration-500 ${s === 'doute' ? 'border-amber-500 bg-amber-500 text-black' : s === 'ok' ? (rouge ? 'border-oracle bg-oracle text-white' : 'border-emerald-600 bg-emerald-600 text-white') : i === courante ? 'border-oracle bg-white text-oracle ring-4 ring-oracle/20 dark:bg-zinc-900' : 'border-zinc-300 bg-white text-zinc-400 dark:border-zinc-600 dark:bg-zinc-900'}`}>{s === 'ok' && !rouge ? <Check size={compact ? 15 : 22} /> : <Icone size={compact ? 15 : 22} />}</span>
+      <span className={`px-0.5 font-bold leading-tight ${compact ? 'text-[0.8rem]' : 'text-sm'} ${fait || i === courante ? '' : 'doux'}`}>{nom}</span><span className={`doux ${compact ? 'text-[0.74rem] leading-none' : 'text-xs'}`}>{fait && heure[nom] ? heureDe(heure[nom]) : ' '}</span></li> })}</ol>
 }
 
 export default function Reprise() {

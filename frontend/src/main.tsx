@@ -1,12 +1,13 @@
 import { createRoot } from 'react-dom/client'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ShoppingBag, BookOpenCheck, Database, HardDriveDownload, History, LayoutDashboard, LogOut, MonitorPlay, Moon, Sun, SquareTerminal, TriangleAlert, Users } from 'lucide-react'
 import './index.css'
 import { api, ErreurApi } from './api'
 import type { Catalogue, Flux, Scenario, Travail } from './types'
 import { Commande, Contexte, Modale } from './ui'
-import { avecJeux } from './outils'
+import { avecJeux, reglerDecalage } from './outils'
 import { reglerTaux } from './v3'
+import { DirectContexte, type Direct } from './direct'
 import Tableau from './pages/Tableau'
 import Clients from './pages/Clients'
 import Sauvegardes from './pages/Sauvegardes'
@@ -41,8 +42,10 @@ const Marque = () => <div className="flex items-center gap-3"><span className="r
 function App() {
   const [auth, setAuth] = useState<boolean | null>(null)
   const [brut, setCatalogue] = useState<Catalogue | null>(null)
-  const [flux, setFlux] = useState<Flux | null>(null)
+  const [flux, setBrut] = useState<Flux | null>(null)
+  const setFlux = useCallback((f: Flux | null) => { reglerDecalage(f?.etat.decalage); setBrut(f) }, [])
   const [coupe, setCoupe] = useState(false)
+  const [direct, setDirect] = useState<Direct>({ ok: false })
   const cles = (flux?.etat.jeux?.map(j => j.cle).join(', ') ?? '') + '/' + (flux?.etat.v3?.sequences.map(s => s.sequence).join(',') ?? '')
   const catalogue = useMemo(() => brut && {             // les commandes affichées et copiées portent les numéros réels de cette démonstration
     ...brut, operations: brut.operations.map(o => ({ ...o, commandes: o.commandes.map(c => avecJeux(c, flux?.etat ?? {})) })),
@@ -64,6 +67,7 @@ function App() {
     if (!auth) return
     const s = new EventSource('/api/flux')
     s.onmessage = m => { setFlux(JSON.parse(m.data)); setCoupe(false) }
+    s.addEventListener('direct', m => { const d = JSON.parse((m as MessageEvent).data) as Direct; reglerDecalage(d.decalage); setDirect(d); setCoupe(false) })
     s.onerror = () => { setCoupe(true); api('/api/etat').catch((e: ErreurApi) => e.code === 401 && setAuth(false)) }
     return () => s.close()
   }, [auth])
@@ -91,7 +95,7 @@ function App() {
   const Page = (pages.find(p => p[0] === page) ?? pages[0])[3]
   const op = aConfirmer ? catalogue.operations.find(o => o.id === aConfirmer)! : null
   return <Contexte.Provider value={{ ...flux, catalogue, manuel, journal, lancer, signaler: setMessage }}>
-    {presentation ? <Presentation sortir={quitter} sombre={sombre} basculerTheme={() => setSombre(!sombre)} /> : <div className="flex min-h-screen">
+    {presentation ? <DirectContexte.Provider value={{ direct, coupe }}><Presentation sortir={quitter} sombre={sombre} basculerTheme={() => setSombre(!sombre)} /></DirectContexte.Provider> : <div className="flex min-h-screen">
       <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-[#19181b]">
         <div className="mb-5 px-1"><Marque /></div>
         <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-zinc-100 p-1 text-xs font-semibold dark:bg-zinc-800" role="group" aria-label="Scénario">{([['entreprise', 'Entreprise'], ['six', 'Pédagogique']] as const).map(([k, nom]) => <button key={k} data-scenario={k} aria-pressed={scenario === k} title={k === 'six' ? 'Scénario à six clients' : 'Boutique en ligne, ventes réelles'} className={`rounded-lg px-2 py-1.5 transition ${scenario === k ? 'bg-white shadow dark:bg-zinc-600' : 'doux hover:text-oracle'}`} onClick={() => changer(k)}>{nom}</button>)}</div>
@@ -115,4 +119,12 @@ function App() {
       <p className="mb-3 text-sm">{op.role} Cible : conteneur {catalogue.conteneur} uniquement.</p><Commande outil={op.outil} lignes={op.commandes} /></Modale>}
   </Contexte.Provider>
 }
-createRoot(document.getElementById('root')!).render(<App />)
+
+/** Filet de sécurité : une erreur d'affichage ne laisse jamais un écran vide. L'état est relu dans Oracle, rien n'est inventé. */
+class Secours extends Component<{ children: ReactNode }, { erreur: boolean }> {
+  state = { erreur: false }
+  static getDerivedStateFromError() { return { erreur: true } }
+  componentDidCatch(x: unknown) { reportError(x); setTimeout(() => this.setState({ erreur: false }), 1500) }
+  render() { return this.state.erreur ? <div className="flex min-h-screen items-center justify-center text-lg text-zinc-500" role="alert" data-secours>Affichage interrompu. Nouvelle lecture de l’état réel…</div> : this.props.children }
+}
+createRoot(document.getElementById('root')!).render(<Secours><App /></Secours>)

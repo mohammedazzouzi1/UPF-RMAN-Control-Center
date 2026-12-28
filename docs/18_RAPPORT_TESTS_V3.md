@@ -1,5 +1,7 @@
 # Rapport de tests, version 3.0
 
+> **Tests de la V3.1 :** [supervision en direct](19_SUPERVISION_DIRECT.md#tests-réels-du-28-décembre-2026).
+
 Tests exécutés le 27 décembre 2026 sur **un seul ordinateur** : Windows 11, 15 Go de RAM. Aucun autre PC n'a été testé.
 
 ## Conditions
@@ -53,7 +55,7 @@ Quatorze étapes lancées l'une après l'autre par l'application. C'est le temps
 | 1 | 1 min 21 s | 22 s | 3 s | 2 s | 4150 Mo | 4352 Mo |
 | 2 | 1 min 18 s | 20 s | 1 s | 1 s | 4352 Mo | 4553 Mo |
 
-Une répétition ajoute environ **202 Mo** à la zone de sauvegarde, limitée à 10 Go. Après une installation neuve, il y a donc la place pour plusieurs dizaines de répétitions. Aucune sauvegarde n'est supprimée automatiquement. L'application refuse une nouvelle sauvegarde s'il reste moins de 600 Mo.
+Une répétition ajoute environ **202 Mo** à la zone de sauvegarde, limitée à 10 Go dans la V3.0 et à 20 Go dans la V3.1. Après une installation neuve, il y a donc la place pour plusieurs dizaines de répétitions. Aucune sauvegarde n'est supprimée automatiquement. L'application refuse une nouvelle sauvegarde s'il reste moins de 600 Mo.
 
 ## Défauts trouvés et corrigés pendant ces tests
 - Juste après un changement de mode, les deux scénarios pouvaient être mélangés un instant.

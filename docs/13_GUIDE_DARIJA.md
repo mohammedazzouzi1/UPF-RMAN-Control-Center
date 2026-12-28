@@ -46,3 +46,16 @@ Kan-dirou backup l-data, mn be3d kan-khesrou fichier b 3mda, w kan-rj3ouh b RMAN
 **15. Récupérer les changements** — RECOVER kay-zid ga3 li tbeddel mora l-backup.
 
 **16. Remettre en ligne et vérifier les six clients** — Rj3ou les 6 clients kif ma kanou qbel l-panne, ma da3 ta enregistrement.
+
+## La vue Avant / après (V3.1)
+**Niveau 0** — L-écran kaywerri ch7al kan f la boutique mlli derna niveau 0 : 431 673 ligne.
+
+**Niveau 0 + niveau 1** — Mora novembre : 516 384 ligne. Hadchi howa li n9edrou nrej3ouh ghir b les sauvegardes.
+
+**Lot C** — 25 525 ligne w 1 015 facture ma kaynin f 7ta sauvegarde. Ghir les journaux redo homa li kayrej3ouhom.
+
+**En direct** — Hadchi li Oracle kay9ra daba. Ila l-tablespace OFFLINE, ma kan-werriw 7ta chiffre, 7it ma n9edrouch n9rawh.
+
+**Les couleurs** — L-7mer : ma mwjoudch. L-limouni : mazal khassou yrje3 wla yt-vérifia. L-khder : rje3 w t-vérifia ligne b ligne.
+
+**L'heure** — Oracle 3andou sa3a zayda, 7it l-image dyalo 9dima. L-application katwerri l-heure dyal l-PC. Data ma tbedlatch.

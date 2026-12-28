@@ -59,7 +59,7 @@ Write-Host '  Au premier démarrage, Oracle crée la base : cela peut prendre lo
 Wait-Base
 docker exec -u root $Conteneur chown oracle:oinstall /opt/oracle/fra
 
-Etape 7 'ARCHIVELOG, FRA 10 Go, RMAN et sauvegardes initiales'
+Etape 7 'ARCHIVELOG, FRA 20 Go, RMAN et sauvegardes initiales'
 $mode = Invoke-SqlLecture 'select log_mode from v$database;'
 if ($mode -match 'NOARCHIVELOG') {
     docker exec $Conteneur bash /labo/scripts/run.sh preparation
@@ -68,6 +68,16 @@ if ($mode -match 'NOARCHIVELOG') {
     docker exec $Conteneur bash /labo/scripts/run.sh 01_fra.sql 02_config.rman 05_sauvegarde_apres.rman
     if ($LASTEXITCODE -ne 0) { throw 'La sauvegarde initiale a échoué : voir le dossier journaux.' }
 } else { Write-Host '  Déjà fait : rien à refaire.' }
+# Laboratoire venant d'une version précédente (FRA de 10 Go) : agrandie si le disque le permet. Les sauvegardes ne sont pas touchées.
+$fra = (Invoke-SqlLecture "select round(space_limit/1073741824)||' '||round(space_used/1073741824) from v`$recovery_file_dest;") -split '\s+'
+$libre = [math]::Floor((Get-PSDrive $env:SystemDrive.Substring(0,1)).Free / 1GB)
+if ([int]$fra[0] -lt 20) {
+    if ($libre -ge (20 - [int]$fra[1] + 5)) {
+        docker exec $Conteneur bash /labo/scripts/run.sh fra_20.sql | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'L''agrandissement de la zone de récupération a échoué : voir le dossier journaux.' }
+        Write-Host '  Zone de récupération agrandie à 20 Go, sauvegardes conservées.'
+    } else { Write-Host "  Zone de récupération gardée à $($fra[0]) Go : le disque n'a que $libre Go libres." }
+}
 
 Etape 8 'Boutique : tables et lot A (431 673 lignes)'
 $fait = Invoke-SqlLecture "alter session set container=XEPDB1;`nselect 'T'||count(*) from dba_tablespaces where tablespace_name='TBS_VENTES';"
@@ -85,7 +95,7 @@ if ($lots -match 'L0') {
 Etape 9 'Contrôle final'
 $controle = Invoke-SqlLecture "select log_mode||' '||open_mode from v`$database;`nselect count(*) from v`$backup_set;`nselect round(space_limit/1073741824) from v`$recovery_file_dest;"
 $v = $controle -split '\s+'
-if ($v[0] -ne 'ARCHIVELOG' -or [int]$v[-2] -lt 1 -or $v[-1] -ne '10') { throw "Contrôle final en échec : $controle" }
+if ($v[0] -ne 'ARCHIVELOG' -or [int]$v[-2] -lt 1 -or [int]$v[-1] -lt 10) { throw "Contrôle final en échec : $controle" }
 Write-Host "  ARCHIVELOG, $($v[-2]) jeux de sauvegarde, FRA $($v[-1]) Go."
 $duree = [int]((Get-Date) - $debut).TotalSeconds
 Add-Content $journal "Installation terminee en $duree secondes" -Encoding UTF8

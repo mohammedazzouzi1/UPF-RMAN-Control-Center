@@ -35,4 +35,7 @@ html.presentation .sortie .console { font-size: clamp(0.72rem, calc((100cqw - 3.
 @keyframes alerte { 50% { box-shadow: 0 0 0 8px rgb(199 70 52 / .18) } }
 .flux { stroke-dasharray: 9 9; animation: flux .7s linear infinite; }
 @keyframes flux { to { stroke-dashoffset: -18 } }
+/* Supervision V3.1 : seule animation, une barre indeterminee quand Oracle ne donne pas de pourcentage */
+.indetermine { animation: indetermine 1.3s ease-in-out infinite; }
+@keyframes indetermine { from { transform: translateX(-100%) } to { transform: translateX(300%) } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }

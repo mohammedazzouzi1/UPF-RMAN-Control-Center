@@ -4,19 +4,31 @@
 
 ![Oracle 21c XE, Docker Compose, Python FastAPI, React TypeScript, Tailwind CSS, données CC BY 4.0](docs/images/badges.svg)
 
-**UPF · Groupe 4 · Atelier 1** — version 3.0
+**UPF · Groupe 4 · Atelier 1** — version 3.1
 
 > **Une facture validée après la dernière sauvegarde peut-elle être retrouvée si le fichier des ventes est perdu ?**
 
 Ce projet répond avec 541 909 lignes de ventes réelles, une vraie panne, un vrai `RESTORE`, un vrai `RECOVER` et une comparaison ligne par ligne. Tout tourne sur votre ordinateur, gratuitement, dans un laboratoire Docker isolé.
 
-**[Télécharger le ZIP](../../releases/latest/download/UPF-RMAN-Control-Center_V3.0.zip)** · [Installer](#installer-en-6-étapes) · [Démonstration](#faire-la-démonstration) · [Documentation](#documentation) · [Problèmes](#en-cas-de-problème)
+**[Télécharger le ZIP](../../releases/latest/download/UPF-RMAN-Control-Center_V3.1.zip)** · [Installer](#installer-en-6-étapes) · [Démonstration](#faire-la-démonstration) · [Documentation](#documentation) · [Problèmes](#en-cas-de-problème)
 
 | Boutique, montants en dirhams | Pendant la panne |
 |---|---|
 | ![Boutique](screenshots/entreprise/01_boutique_clair.png) | ![Panne](screenshots/entreprise/05_panne_boutique_sombre.png) |
 | **Reprise après incident** | **Avant / après, en présentation** |
-| ![Reprise](screenshots/entreprise/02_reprise_clair.png) | ![Avant après](screenshots/entreprise/pres_avant_apres_1280x720.png) |
+| ![Reprise](screenshots/entreprise/02_reprise_clair.png) | ![Avant après](screenshots/supervision/15_bilan_final.png) |
+
+## Nouveau en V3.1
+- La vue **Avant / après** du mode Présentation suit SQL*Plus, RMAN et PowerShell en direct, sans clic.
+- Elle garde l'état des données au **niveau 0**, au **niveau 1** et **après RECOVER**. On voit ce que seuls les journaux redo peuvent ramener.
+- Un journal montre chaque opération, avec son heure, sa commande et une explication simple.
+- L'heure affichée est celle du PC. La zone de sauvegarde passe à 20 Go.
+
+| Lot C, dans aucune sauvegarde | Pendant la récupération |
+|---|---|
+| ![Lot C](screenshots/supervision/05_lot_C.png) | ![RECOVER](screenshots/supervision/12_recover.png) |
+
+Détail : [supervision en direct](docs/19_SUPERVISION_DIRECT.md). Vous avez déjà la V3.0 ? [Passer à la V3.1](docs/01_INSTALLATION.md#passer-de-la-v30-à-la-v31) sans perdre vos sauvegardes.
 
 ## Deux modes
 | Mode | Contenu | Pour |
@@ -31,7 +43,7 @@ Il faut Windows 10 (22H2) ou 11, un processeur x86-64, **8 Go de RAM au minimum*
 
 1. **Docker Desktop** : [télécharger](https://www.docker.com/products/docker-desktop/), installer, redémarrer si demandé, puis l'ouvrir et attendre **« Engine running »**.
 2. **Python 3.12** : [télécharger](https://www.python.org/downloads/) et installer en cochant **« Add python.exe to PATH »**.
-3. **Le projet** : [télécharger le ZIP](../../releases/latest/download/UPF-RMAN-Control-Center_V3.0.zip). Clic droit → **Propriétés** → cocher **Débloquer** → OK. Puis clic droit → **Extraire tout**.
+3. **Le projet** : [télécharger le ZIP](../../releases/latest/download/UPF-RMAN-Control-Center_V3.1.zip). Clic droit → **Propriétés** → cocher **Débloquer** → OK. Puis clic droit → **Extraire tout**.
 4. Ouvrir le dossier `UPF-RMAN-Control-Center`, double-cliquer **`INSTALLER.bat`** et attendre **« Installation terminée »**.
 5. Double-cliquer **`DEMARRER_APPLICATION.bat`**. Le navigateur s'ouvre sur `http://127.0.0.1:8323`.
 6. Se connecter avec le mot de passe écrit dans `data\MOT_DE_PASSE_ADMIN.txt`. Il est créé sur votre ordinateur, différent pour chacun.
@@ -98,7 +110,7 @@ flowchart LR
   T[SQL*Plus / RMAN] --> O
   O --> R[Redo] --> A[Archives]
   O --> D[Datafiles]
-  D --> M[RMAN] --> F[FRA 10 Go]
+  D --> M[RMAN] --> F[FRA 20 Go]
   A --> M
 ```
 L'application écoute seulement sur votre ordinateur. Elle n'exécute que des opérations prévues, vérifie que le conteneur, les volumes et la base sont bien les siens, et demande une confirmation avant toute action risquée. Détail : [architecture et preuves](docs/02_ARCHITECTURE.md).
@@ -119,6 +131,7 @@ screenshots/   captures réelles                        tests/      tests automa
 | [Commandes RMAN](docs/05_COMMANDES_RMAN.md) | [Les données](docs/16_DONNEES.md) | [Questions Entreprise](docs/17_QUESTIONS_ENTREPRISE.md) |
 | [Erreurs et solutions](docs/09_ERREURS_SOLUTIONS.md) | [Guide en darija](docs/13_GUIDE_DARIJA.md) | [Les cinq parties](docs/11_PARTIES.md) |
 | [GitHub pour débutants](docs/12_GUIDE_GITHUB.md) | [Tests V3](docs/18_RAPPORT_TESTS_V3.md) | [Tests du mode pédagogique](docs/14_RAPPORT_TESTS.md) |
+| **[Supervision en direct](docs/19_SUPERVISION_DIRECT.md)** | | |
 
 ## En cas de problème
 | Problème | Solution |
@@ -134,9 +147,10 @@ Plus de cas : [erreurs et solutions](docs/09_ERREURS_SOLUTIONS.md). Ne lancez ja
 ## Tests
 | Test | Résultat |
 |---|---|
-| Mode Entreprise, vraie base et vrai navigateur | 97 sur 97 |
-| Mode pédagogique, vraie base et vrai navigateur | 259 sur 259 |
-| Règles, données et conversion, sans Oracle | 92 sur 92 |
+| **V3.1 :** supervision en direct, au terminal, aux boutons, en mélangeant les deux, et pendant le démarrage | 124 sur 124 |
+| Mode Entreprise, vraie base et vrai navigateur | 99 sur 99 (V3.1) |
+| Mode pédagogique, vraie base et vrai navigateur | 273 sur 273 (V3.1) |
+| Règles, données et conversion, sans Oracle | 150 sur 150 |
 | Lignes identiques après la panne et la reprise | 541 909 sur 541 909 |
 | Parcours complet des 14 étapes, machine seule | 1 min 21 s et 1 min 18 s |
 | Sans Internet après l'installation | réussi |
@@ -145,7 +159,7 @@ Exécutés sur un seul PC. Détail et limites : [rapport de tests V3](docs/18_RA
 
 ## Limites connues
 - Testé sur un seul ordinateur (Windows 11).
-- Oracle XE est l'édition gratuite, avec ses limites. La zone de sauvegarde est fixée à 10 Go.
+- Oracle XE est l'édition gratuite, avec ses limites. La zone de sauvegarde est fixée à 20 Go.
 - Les ventes datent de 2010-2011. Les montants en dirhams sont un équivalent au cours du 24/12/2026, pas la valeur de l'époque.
 
 ## Licences et sources

@@ -14,6 +14,8 @@ export type Etat = {
   scenario?: Scenario
   v3?: EtatV3
   heure_base?: string
+  decalage?: number
+  disque_libre?: number
   conteneur?: { present: boolean; actif: boolean; sante: string | null }
   instance?: { nom: string; statut: string; version: string }
   base?: { nom: string; log_mode: string; open_mode: string }

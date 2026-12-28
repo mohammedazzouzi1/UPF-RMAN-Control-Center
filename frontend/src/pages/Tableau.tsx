@@ -2,7 +2,7 @@ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis
 import { Archive, BarChart3, Clock, Container, Database, FileStack, HardDrive, History, LayoutDashboard, Network, RefreshCw, Save, Users, LucideIcon } from 'lucide-react'
 import { api, octets } from '../api'
 import { Badge, Entete, Ton, useApp } from '../ui'
-import { heureDe, nombre } from '../outils'
+import { dateDe, heureDe, nombre } from '../outils'
 import Architecture from '../Architecture'
 
 const phases: Record<string, [Ton, string]> = {
@@ -31,7 +31,7 @@ export default function Tableau() {
 
   return <>
     <Entete icone={LayoutDashboard} titre="Tableau de bord" texte="Supervision en direct du laboratoire RMAN.">
-      <span className="doux flex items-center gap-2 text-sm" data-actualisation><RefreshCw size={15} />Dernière actualisation : <b>{heureDe(e.heure_base)}</b> (heure Oracle)</span>
+      <span className="doux flex items-center gap-2 text-sm" data-actualisation><RefreshCw size={15} />Dernière actualisation : <b>{heureDe(e.heure_base)}</b> (heure locale)</span>
     </Entete>
     {!e.conteneur?.actif && <div className="carte mb-4 flex items-center justify-between !border-oracle"><span>Le conteneur {catalogue.conteneur} n'est pas démarré.</span>
       <button className="btn-rouge" onClick={() => api('/api/conteneur/demarrer', 'POST').catch(x => signaler(x.message))}>Démarrer le conteneur</button></div>}
@@ -43,7 +43,7 @@ export default function Tableau() {
       {tuile(Users, 'Clients', e.clients ? String(e.clients.length) : e.table_clients ? 'Illisibles' : '—', e.erreur_clients ?? (e.table_clients ? 'RMAN_DEMO.CLIENTS' : 'table non créée'), e.erreur_clients ? 'rouge' : 'bleu')}
       {tuile(Save, 'Démonstration actuelle', depuis ? String(demo.length) + (demo.length === 60 ? '+' : '') : '—', depuis ? 'sauvegardes depuis la création de TBS_RMAN' : 'aucune démonstration en cours', 'bleu')}
       {tuile(History, 'Historique total', e.total_sauvegardes ? nombre(e.total_sauvegardes.nombre) : '—', octets(e.total_sauvegardes?.octets) + ' de sauvegardes conservées', 'gris')}
-      {tuile(Clock, 'Dernière sauvegarde', heureDe(e.total_sauvegardes?.derniere), e.total_sauvegardes?.derniere?.slice(0, 10) ?? '—', 'gris')}
+      {tuile(Clock, 'Dernière sauvegarde', heureDe(e.total_sauvegardes?.derniere), dateDe(e.total_sauvegardes?.derniere).slice(0, 10), 'gris')}
     </div>
 
     <section className="carte mt-4"><div className="titre mb-3"><Network size={16} />Architecture en direct — cliquez sur un élément ; les flux s'animent pendant les opérations réelles</div><Architecture /></section>
@@ -68,9 +68,9 @@ export default function Tableau() {
     </div>
 
     <section className="carte mt-4"><div className="mb-2 flex flex-wrap items-center justify-between gap-2"><div className="titre"><History size={16} />Historique RMAN (application et terminal)</div>
-      <span className="doux text-sm">Dernière restauration : {restauration?.debut ?? 'aucune'}</span></div>
+      <span className="doux text-sm">Dernière restauration : {restauration ? dateDe(restauration.debut) : 'aucune'}</span></div>
       <div className="max-h-80 overflow-auto"><table className="tableau"><thead><tr><th>Début</th><th>Opération</th><th>Objet</th><th>Volume</th><th>Période</th><th>Statut</th></tr></thead>
-        <tbody>{e.historique?.map((h, i) => <tr key={i}><td className="whitespace-nowrap font-mono text-sm">{h.debut}</td><td className="font-medium">{h.operation}</td><td>{h.objet ?? '—'}</td><td>{h.octets ? octets(h.octets) : '—'}</td>
+        <tbody>{e.historique?.map((h, i) => <tr key={i}><td className="whitespace-nowrap font-mono text-sm">{dateDe(h.debut)}</td><td className="font-medium">{h.operation}</td><td>{h.objet ?? '—'}</td><td>{h.octets ? octets(h.octets) : '—'}</td>
           <td className="doux text-sm">{depuis && h.debut >= depuis ? 'démonstration actuelle' : 'historique'}</td>
           <td><Badge ton={h.statut === 'COMPLETED' ? 'vert' : h.statut.startsWith('RUNNING') ? 'orange' : 'rouge'}>{h.statut}</Badge></td></tr>)}</tbody></table></div></section>
   </>

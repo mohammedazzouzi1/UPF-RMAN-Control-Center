@@ -46,7 +46,7 @@ OBJETS_DEMO
 ```
 </details>
 
-**Note.** La valeur 5G est historique : elle date de ce test du 26/12. Le réglage actuel est 10G (script 01_fra.sql).
+**Note.** La valeur 5G est historique : elle date de ce test du 26/12. Le réglage actuel est 20G (script 01_fra.sql).
 
 **Erreurs possibles.** ORA-01034 : la base n’est pas démarrée → `START_RMAN.ps1`.
 

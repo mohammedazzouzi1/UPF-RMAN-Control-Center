@@ -13,7 +13,7 @@ export const NoteTaux = () => { const t = taux(); return t && <>1 GBP = {t.taux.
 export function FicheFacture({ f, compact }: { f: Facture; compact?: boolean }) {
   const lot = LOTS[f.lot as keyof typeof LOTS]
   return <div data-facture={f.numero}><div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1"><b className="text-2xl">Facture {f.numero}</b><Badge ton={f.genre === 'VENTE' ? 'vert' : 'orange'}>{GENRES[f.genre]}</Badge>
-    <span className="doux">{jourFr(f.date)} {heureDe(f.date).slice(0, 5)} · {f.client ? `client ${f.client}` : 'client non renseigné'} · {f.pays}</span><span className="ml-auto text-2xl font-bold" data-montant>{mad(f.montant)}</span></div>
+    <span className="doux">{jourFr(f.date)} {f.date.slice(11, 16)} · {f.client ? `client ${f.client}` : 'client non renseigné'} · {f.pays}</span><span className="ml-auto text-2xl font-bold" data-montant>{mad(f.montant)}</span></div>
     <p className="mb-2 flex items-center gap-2 text-sm"><span className={`h-3 w-3 rounded-full ${lot.fond}`} />{lot.nom}, {lot.ou}. {f.lignes.length} lignes.</p>
     <div className={compact ? 'max-h-[30vh] overflow-auto' : 'max-h-96 overflow-auto'}><table className="tableau"><thead><tr><th>Ligne source</th><th>Code</th><th>Produit</th><th className="text-right">Quantité</th><th className="text-right">Prix</th><th className="text-right">Montant</th></tr></thead>
       <tbody>{f.lignes.map(l => <tr key={l.id}><td className="font-mono text-sm">{l.id}</td><td className="font-mono text-sm">{l.code}</td><td>{l.nom ?? <span className="doux">sans description</span>}</td><td className="text-right">{nombre(l.quantite)}</td><td className="text-right">{mad(l.prix)}</td><td className="text-right font-semibold">{mad(l.montant)}</td></tr>)}</tbody></table></div>

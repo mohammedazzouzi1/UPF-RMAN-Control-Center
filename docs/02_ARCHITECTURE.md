@@ -9,7 +9,7 @@ flowchart LR
     I[(Instance XE<br>PDB XEPDB1)] --> D[Datafiles<br>tbs_rman01.dbf]
     I --> R[Redo logs]
     R --> A[Journaux archivés]
-    M[RMAN] --> F[FRA 10 Go]
+    M[RMAN] --> F[FRA 20 Go]
     D --> M
     A --> M
   end
@@ -30,6 +30,15 @@ flowchart LR
 | Scripts | `scripts/v3/` | `scripts/sql`, `rman`, `bash` |
 
 Le serveur refuse une action qui n'appartient pas au scénario actif. On ne change pas de scénario tant qu'un tablespace est hors ligne.
+
+## Supervision en direct (V3.1)
+| Fichier | Rôle |
+|---|---|
+| `backend/direct.py` | sonde légère : une lecture par seconde, journal des événements, état de la boutique à chaque sauvegarde |
+| `backend/horloge.py` | convertit l'heure d'Oracle en heure du PC, à l'affichage seulement |
+| `frontend/src/Supervision.tsx` | vue Avant / après du mode Présentation |
+
+La sonde observe et explique. Elle ne valide rien : les règles de preuve restent dans `preuves_v3.py`. Détail : [supervision en direct](19_SUPERVISION_DIRECT.md).
 
 ## Contrôles avant toute action du mode Entreprise
 1. Le conteneur porte l'étiquette du projet `upf_rman_v3`.
@@ -57,5 +66,5 @@ Si un point est faux, toutes les actions sont refusées.
 - Une seule opération à la fois ; les opérations destructives demandent une confirmation.
 
 ## Limites
-Oracle XE : 2 Go de RAM Oracle, 12 Go de données utilisateur. FRA : 10 Go. Si elle se remplit, l'interface refuse la sauvegarde complète.
+Oracle XE : 2 Go de RAM Oracle, 12 Go de données utilisateur. FRA : 20 Go. L'interface refuse une sauvegarde s'il reste moins de 0,6 Go dans la FRA, ou moins de 3 Go sur le disque du PC. La limite de 20 Go n'est pas réservée d'avance : le fichier de Docker grandit avec les sauvegardes.
 La lecture passe par SQL*Plus dans le conteneur (le pilote Python Oracle était bloqué par Windows Smart App Control sur le PC de référence ; la protection n'a pas été contournée).

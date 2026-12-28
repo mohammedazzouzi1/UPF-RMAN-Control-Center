@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppWindow, Archive, Database, FileStack, HardDrive, Repeat, ServerCog, LucideIcon } from 'lucide-react'
 import { useApp } from './ui'
-import { activite } from './outils'
+import { activite, dateDe } from './outils'
 import { octets } from './api'
 
 type Noeud = { cle: string; nom: string; x: number; y: number; icone: LucideIcon; role: string }
@@ -63,7 +63,7 @@ export default function Architecture({ compact = false }: { compact?: boolean })
     redo: e.redo ? `${e.redo.groupes} groupes de ${octets(e.redo.octets)}. Groupe courant : ${e.redo.groupe}, séquence ${e.redo.sequence}.` : '—',
     archive: e.archives ? `${e.archives.nombre} journaux archivés disponibles, dernière séquence ${e.archives.sequence ?? '—'} (${e.archives.dernier ?? '—'}).` : '—',
     datafiles: e.datafile ? `${e.datafile.nom} · fichier n° ${e.datafile.num} · ${octets(e.datafile.octets)}${e.datafile.erreur ? ' · ' + e.datafile.erreur : ''}` : 'Le fichier sera créé avec le tablespace.',
-    rman: e.historique?.[0] ? `Dernière opération : ${e.historique[0].operation} (${e.historique[0].statut}) à ${e.historique[0].debut}.` : '—',
+    rman: e.historique?.[0] ? `Dernière opération : ${e.historique[0].operation} (${e.historique[0].statut}) à ${dateDe(e.historique[0].debut)}.` : '—',
     fra: e.fra ? `${e.fra.fichiers} fichiers dans ${e.fra.dossier}. ${octets(e.fra.limite - e.fra.utilise)} libres.` : '—',
   }
   const n = noeuds.find(x => x.cle === choix)!

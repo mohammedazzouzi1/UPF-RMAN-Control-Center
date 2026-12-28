@@ -1,5 +1,6 @@
 """Rapport PDF de la reprise, ecrit sans aucune dependance. Tout vient des preuves enregistrees ; une preuve absente reste « A confirmer »."""
 import zlib
+import horloge
 from devise import TAUX, mad
 
 L, H, M = 595, 842, 46                      # A4 en points
@@ -86,7 +87,7 @@ class Pdf:
 
 def nombre(n): return f'{n:,}'.replace(',', ' ')
 def duree(s): return 'à confirmer' if s is None else '%d s' % s if s < 60 else '%d min %02d s' % divmod(s, 60)
-def heure(h): return h[11:] if h else 'à confirmer'
+def heure(h): return horloge.afficher(h)[11:] if h else 'à confirmer'
 
 
 def rapport(e):
@@ -94,7 +95,7 @@ def rapport(e):
     b, ref, apres, comp, prouve = v['bilan'], v['reference'], v['apres'], v['comparaison'], bool(v['verification']) and not v['bilan']['modifie']
     p.texte('Rapport de reprise après incident', 20, True, apres=2)
     p.texte('Boutique en ligne sur Oracle Database 21c XE - Atelier 1 - Groupe 4 - UPF', 10.5, couleur=GRIS, apres=2)
-    p.texte('Session n° %s, ouverte le %s. Rapport produit le %s (heure Oracle).' % (v['session']['id'] if v['session'] else '-', v['session']['debut'] if v['session'] else '-', e['heure_base']), 10.5, couleur=GRIS, apres=8)
+    p.texte('Session n° %s, ouverte le %s. Rapport produit le %s (heure locale).' % (v['session']['id'] if v['session'] else '-', horloge.afficher(v['session']['debut']) if v['session'] else '-', horloge.afficher(e['heure_base'])), 10.5, couleur=GRIS, apres=8)
     p.texte('Question : une facture validée après la dernière sauvegarde peut-elle être retrouvée si le fichier des ventes devient inaccessible ?', 11.5, True, apres=6)
     if prouve:
         n = v['verification']['comparaison']['tables']['lignes']['identiques']

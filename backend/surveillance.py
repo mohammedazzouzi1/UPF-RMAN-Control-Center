@@ -1,6 +1,6 @@
 """Lit l'etat REEL d'Oracle toutes les deux secondes. Rien n'est invente ni simule."""
-import datetime as dt, json, re, threading
-import labo, preuves
+import datetime as dt, json, re, shutil, threading
+import horloge, labo, preuves
 from entreprise import Entreprise
 from session import Session, ErreurOracle
 
@@ -90,7 +90,8 @@ class Surveillance:
             e['erreur'] = 'XEPDB1 n’est pas encore ouverte (%s)' % p['open_mode']
             return e
         heure = c.une("select %s from dual" % J([('h', D % 'sysdate')]))['h']
-        e['heure_base'] = heure
+        e['heure_base'], e['decalage'] = heure, horloge.mesurer(heure)       # l'affichage est converti, jamais les donnees
+        e['disque_libre'] = shutil.disk_usage(labo.WEB).free // 1073741824       # la FRA peut grandir : le vrai disque compte aussi
         n = J([('n', 'count(*)')])
         e['sauvegardes'] = c.lignes("select %s from v$backup_set s join v$backup_piece p on p.set_stamp=s.set_stamp and p.set_count=s.set_count "
                   "order by p.completion_time desc, s.recid desc fetch first 60 rows only"

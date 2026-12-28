@@ -54,3 +54,23 @@ Non. Nous comparons les montants d’origine, sans arrondi, ligne par ligne. Le 
 Une facture contient en moyenne une vingtaine de lignes.
 
 *Darija :* Koul facture fiha bezzaf dyal les lignes.
+
+### Pourquoi le niveau 1 affiche-t-il 516 384 lignes, alors qu’il est petit ?
+Le niveau 1 contient seulement les blocs changés. Le nombre montre l’état obtenu avec niveau 0 + niveau 1.
+
+*Darija :* Niveau 1 fih ghir li tbeddel. 516 384 hiya niveau 0 + niveau 1.
+
+### D’où viennent les chiffres de chaque sauvegarde ?
+Juste après la sauvegarde, l’application relit la boutique telle qu’elle était à ce moment, avec `AS OF SCN`. C’est une lecture, rien n’est modifié.
+
+*Darija :* Kan-9raw la boutique kif kant f l-we9t dyal la sauvegarde, b AS OF SCN.
+
+### Pourquoi le lot C reste-t-il orange après RECOVER ?
+RECOVER est terminé, mais la preuve arrive seulement avec la comparaison de toutes les lignes.
+
+*Darija :* RECOVER sala, walakin l-preuve kat-ji ghir mora la comparaison.
+
+### Pourquoi l’heure d’Oracle est-elle différente de celle du PC ?
+L’image Oracle est ancienne : elle ne connaît pas le retour du Maroc à GMT, le 20 septembre 2026. L’application convertit l’heure à l’affichage. Les données gardent l’heure d’Oracle.
+
+*Darija :* L-image dyal Oracle 9dima, 3andha GMT+1. 7na kan-werriw l-heure dyal l-PC, w data ma tbedlatch.

@@ -7,10 +7,10 @@ import ResultatDirect from '../Resultat'
 
 export default function Demonstration() {
   const { etat: e, catalogue } = useApp()
-  const v3 = e.scenario === 'entreprise', demo = v3 ? catalogue.entreprise : catalogue.demonstration
+  const v3 = (e.scenario ?? 'entreprise') === 'entreprise', demo = v3 ? catalogue.entreprise : catalogue.demonstration
   const faits = demo.map(x => etapeValide(x.numero, e))
   const [choisi, setChoisi] = useState<number | null>(null)
-  const i = choisi ?? (e.prochaine ?? demo.length) - 1
+  const i = Math.min(choisi ?? (e.prochaine ?? demo.length) - 1, demo.length - 1)
   const x = demo[i]
   const nb = faits.filter(Boolean).length
   return <>

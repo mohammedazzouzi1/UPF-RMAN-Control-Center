@@ -8,19 +8,20 @@ import Architecture from '../Architecture'
 import Fichier from '../Fichier'
 import Bilan, { bilan } from '../Bilan'
 import { Chronologie } from './Recuperation'
-import { ChronologieV3 } from './Reprise'
 import { FicheFacture } from './Boutique'
-import AvantApres, { BilanV3 } from '../AvantApres'
+import { BilanV3 } from '../AvantApres'
+import Supervision from '../Supervision'
 
 const vues = [['etape', 'Étape', MonitorPlay], ['schema', 'Schéma', Network], ['clients', 'Clients', Users]] as const
 const vuesV3 = [['etape', 'Étape', MonitorPlay], ['comparaison', 'Avant / après', GitCompare], ['bilan', 'Facture et bilan', Receipt]] as const
 
 export default function Presentation({ sortir, sombre, basculerTheme }: { sortir: () => void; sombre: boolean; basculerTheme: () => void }) {
   const { etat: e, catalogue, manuel } = useApp()
-  const v3 = e.scenario === 'entreprise', demo = v3 ? catalogue.entreprise : catalogue.demonstration, onglets = v3 ? vuesV3 : vues
+  const v3 = (e.scenario ?? 'entreprise') === 'entreprise', demo = v3 ? catalogue.entreprise : catalogue.demonstration, onglets = v3 ? vuesV3 : vues
   const faits = demo.map(x => etapeValide(x.numero, e))
   const premier = () => (e.prochaine ?? demo.length) - 1
-  const [i, setI] = useState(premier)
+  const [choisie, setI] = useState(premier)
+  const i = Math.min(choisie, demo.length - 1)        // la liste passe de 16 à 14 étapes si le mode arrive après l'ouverture
   const [vue, setVue] = useState<string>('etape')
   const x = demo[i]
   const aller = (k: number) => setI(Math.min(demo.length - 1, Math.max(0, k)))
@@ -37,6 +38,12 @@ export default function Presentation({ sortir, sombre, basculerTheme }: { sortir
     }
     addEventListener('keydown', f); return () => removeEventListener('keydown', f)
   }, [demo.length, sortir, onglets])
+
+  // Page ouverte avant la première lecture d'Oracle : se placer sur la vraie étape dès que l'état est connu.
+  useEffect(() => { if (e.phase) setI(premier()) }, [e.scenario, !e.phase])
+
+  // Supervision : l'étape affichée suit les opérations réelles, tapées au terminal ou lancées ici. Les flèches restent libres.
+  useEffect(() => { if (vue === 'comparaison' && e.phase) setI((e.prochaine ?? demo.length) - 1) }, [vue, e.prochaine, e.session])
 
   const connus = e.clients ?? e.dernier_etat_connu ?? []
   return <div className="flex h-screen flex-col gap-3 overflow-hidden p-4" data-presentation>
@@ -65,10 +72,7 @@ export default function Presentation({ sortir, sombre, basculerTheme }: { sortir
         </section>
         <section className="carte min-h-0 overflow-hidden !p-4" key={x.numero}><ResultatDirect x={x} plein /></section>
       </div>}
-      {vue === 'comparaison' && <div className="flex h-full flex-col gap-3 overflow-auto">
-        <section className="carte !p-4"><ChronologieV3 /></section>
-        <section className="carte !p-4 text-[1.05rem]"><AvantApres compact /></section>
-      </div>}
+      {vue === 'comparaison' && <Supervision />}
       {vue === 'bilan' && <div className="flex h-full flex-col gap-3 overflow-auto">
         <section className="carte !p-4">{e.v3?.tableau?.temoin ? <FicheFacture f={e.v3.tableau.temoin} compact /> : <p className={`text-xl font-bold ${e.v3?.panne ? 'text-red-700 dark:text-red-300' : 'doux'}`}>{e.v3?.panne && e.phase !== 'normal' ? 'Facture 581587 : indisponible, le fichier des ventes est hors ligne.' : 'Facture 581587 : pas encore enregistrée (lot C).'}</p>}</section>
         <section className="carte !p-3"><BilanV3 /></section>

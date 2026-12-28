@@ -1,6 +1,7 @@
 """Liste fermee des operations autorisees. L'interface ne peut rien executer d'autre."""
 import threading, time, uuid
 import entreprise
+import horloge
 import labo
 
 PDB = 'alter session set container=XEPDB1;'
@@ -106,6 +107,8 @@ def empechement(cle, e):
     if b and b.startswith('ids:'):
         if e['clients'] is None: return "La table CLIENTS n'est pas accessible."
         if ids & {int(x) for x in b[4:].split(',')}: return "Ces identifiants existent déjà."
+    if b in ('fra', 'en_ligne', 'niveau0') and OPS[cle]['outil'] == 'RMAN' and cle != 'valider' and e.get('disque_libre', 99) < entreprise.DISQUE_MINI:
+        return 'Disque du PC presque plein : sauvegarde refusée.'
     if b == 'fra' and fra and fra['limite'] - fra['utilise'] < (1.2e9 if cle == 'complete' else 2e8):
         return "Zone de récupération presque pleine : opération refusée pour ne pas bloquer la base."
     if b == 'en_ligne' and ph != 'normal': return "TBS_RMAN doit exister et être en ligne."
@@ -130,6 +133,7 @@ class Executeur:
         self.travail = None
         self.journal = self._charger()
         self.compteur = 0
+        self.direct = None                       # sonde V3.1 : voit les operations tapees dans un terminal
 
     def _charger(self):
         import json
@@ -147,7 +151,7 @@ class Executeur:
         if not self.verrou.acquire(blocking=False):
             raise PermissionError("Une autre opération est en cours dans l'application.")
         try:
-            raison = empechement(cle, self.s.etat)
+            raison = empechement(cle, self.s.etat) or (self.direct and self.direct.bloque())
             if raison:
                 raise PermissionError(raison)
         except Exception:
@@ -213,7 +217,7 @@ class Executeur:
             lignes = '%s lignes identiques sur %s' % (c.get('identiques', '?'), c.get('avant', '?'))
             ok = ok and bool(v) and bool(c) and not c['modifie'] and c['differences'] == 0
             sortie('Récupération réussie : toutes les lignes sont identiques à la référence.' if ok
-                   else 'ECHEC : données modifiées depuis la vérification de %s (%s).' % (v['heure'][11:], lignes) if v
+                   else 'ECHEC : données modifiées depuis la vérification de %s (%s).' % (horloge.afficher(v['heure'])[11:], lignes) if v
                    else 'ECHEC : récupération non prouvée (%s) : %s.' % (lignes, ' ; '.join(e.get('manques') or ['aucune panne complète constatée'])))
         if o['id'] in ('reinitialiser', 'v3_session') and ok:
             t['session'] = self.s.etat.get('session')      # la reinitialisation ouvre la nouvelle demonstration
