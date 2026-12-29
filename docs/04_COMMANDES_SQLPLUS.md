@@ -50,8 +50,6 @@ OBJETS_DEMO
 
 **Erreurs possibles.** ORA-01034 : la base n’est pas démarrée → `START_RMAN.ps1`.
 
-**À expliquer au professeur.** « La base est en mode ARCHIVELOG et la zone de récupération est configurée. »
-
 ## Étape 2 — Créer le tablespace de démonstration
 
 **Objectif.** Isoler nos données dans un seul fichier : la panne ne touchera que lui.
@@ -89,8 +87,6 @@ Tablespace created.
 
 **Erreurs possibles.** ORA-01543 : le tablespace existe déjà → `RESET_LAB.ps1`.
 
-**À expliquer au professeur.** « Je crée un tablespace réservé à la démonstration. »
-
 ## Étape 3 — Créer l'utilisateur RMAN_DEMO
 
 **Objectif.** Avoir un propriétaire pour la table, sans mot de passe à gérer.
@@ -126,8 +122,6 @@ User created.
 </details>
 
 **Erreurs possibles.** ORA-01920 : l’utilisateur existe déjà → `RESET_LAB.ps1`. ORA-65096 : vous êtes resté dans CDB$ROOT → refaire `ALTER SESSION SET CONTAINER = XEPDB1;`.
-
-**À expliquer au professeur.** « Le compte possède la table mais ne permet aucune connexion. »
 
 ## Étape 4 — Créer la table CLIENTS
 
@@ -165,8 +159,6 @@ Table created.
 </details>
 
 **Erreurs possibles.** ORA-00955 : la table existe déjà.
-
-**À expliquer au professeur.** « La table est stockée dans le tablespace TBS_RMAN. »
 
 ## Étape 5 — Insérer les clients 1 et 2
 
@@ -219,8 +211,6 @@ Commit complete.
 
 **Erreurs possibles.** ORA-00001 : identifiant déjà inséré. Sans `COMMIT`, l’application ne voit pas les lignes.
 
-**À expliquer au professeur.** « Deux clients sont validés avant la première sauvegarde. »
-
 ## Étape 7 — Insérer les clients 3 et 4
 
 **Objectif.** Créer des changements après le niveau 0.
@@ -262,8 +252,6 @@ Commit complete.
 </details>
 
 **Erreurs possibles.** ORA-00001 : identifiant déjà inséré.
-
-**À expliquer au professeur.** « J'ajoute deux clients après la sauvegarde de base. »
 
 ## Étape 9 — Insérer les clients 5 et 6, puis archiver le journal
 
@@ -333,8 +321,6 @@ Session altered.
 
 **Erreurs possibles.** ORA-65040 : `ARCHIVE LOG CURRENT` doit être lancé dans CDB$ROOT.
 
-**À expliquer au professeur.** « Les six clients sont validés ; les deux derniers ne sont que dans les journaux. »
-
 ## Étape 11 — Contrôler le fichier puis mettre le tablespace hors ligne
 
 **Objectif.** Vérifier qu'on va toucher le bon fichier, qui contient seulement nos objets.
@@ -390,11 +376,9 @@ Tablespace altered.
 
 **Erreurs possibles.** ORA-01145 : la base n’est pas en ARCHIVELOG.
 
-**À expliquer au professeur.** « Je vérifie que seul notre objet est concerné, puis je mets le tablespace hors ligne. »
-
 ## Étape 13 — Constater l'erreur Oracle
 
-**Objectif.** Montrer au professeur que la panne est réelle.
+**Objectif.** Vérifier que la panne est réelle.
 
 **Où la saisir.** Dans **SQL*Plus** (double-clic sur `OUVRIR_SQLPLUS.bat`).
 
@@ -437,8 +421,6 @@ ORA-01110: data file 14: '/opt/oracle/oradata/XE/XEPDB1/tbs_rman01.dbf'
 </details>
 
 **Erreurs possibles.** Aucune erreur : le fichier n’a pas été renommé, la panne n’est pas active.
-
-**À expliquer au professeur.** « Oracle signale qu'il ne trouve plus le fichier de données. »
 
 ## Étape 16 — Remettre en ligne et vérifier les six clients
 
@@ -491,4 +473,3 @@ no rows selected
 
 **Erreurs possibles.** ORA-01113 : `RECOVER` n’a pas été fait.
 
-**À expliquer au professeur.** « Les six clients sont récupérés, sans aucune perte. »

@@ -71,8 +71,6 @@ Recovery Manager complete.
 
 **Erreurs possibles.** RMAN-06019 (tablespace introuvable) : l’étape 2 manque. ORA-19809 : la FRA est pleine.
 
-**À expliquer au professeur.** « Je fais la sauvegarde de base de niveau 0. »
-
 ## Étape 8 — Sauvegarde de niveau 1
 
 **Objectif.** Sauvegarder seulement les blocs changés depuis le niveau 0.
@@ -129,8 +127,6 @@ Recovery Manager complete.
 </details>
 
 **Erreurs possibles.** Si le niveau 0 manque, RMAN fait un niveau 0 à la place : lire le message.
-
-**À expliquer au professeur.** « Le niveau 1 ne copie que les blocs modifiés. »
 
 ## Étape 10 — Valider les sauvegardes avant la panne
 
@@ -241,8 +237,6 @@ Recovery Manager complete.
 
 **Erreurs possibles.** RMAN-06023 : aucune sauvegarde trouvée → ne pas continuer. Un numéro copié d’une ancienne capture relit une ancienne sauvegarde : prendre les « BS Key » affichés juste avant par LIST BACKUP.
 
-**À expliquer au professeur.** « Je liste les deux niveaux, puis RMAN relit en entier le niveau 0 et le niveau 1 : les deux sauvegardes sont lisibles. »
-
 ## Étape 14 — Restaurer le fichier
 
 **Objectif.** Recopier le fichier depuis la sauvegarde de niveau 0.
@@ -295,8 +289,6 @@ Recovery Manager complete.
 </details>
 
 **Erreurs possibles.** RMAN-06023 : aucune sauvegarde du fichier.
-
-**À expliquer au professeur.** « RESTORE recrée le fichier à partir de la sauvegarde. »
 
 ## Étape 15 — Récupérer les changements
 
@@ -354,4 +346,3 @@ Recovery Manager complete.
 
 **Erreurs possibles.** RMAN-06054 : un journal archivé manque.
 
-**À expliquer au professeur.** « RECOVER applique la sauvegarde de niveau 1 et les journaux. »

@@ -113,7 +113,7 @@ flowchart LR
 ```
 
 1. **Nouvelle démonstration**, puis bouton **Présentation**. Touches ← → pour les étapes, **1 2 3** pour les vues, **Échap** pour quitter.
-2. Suivre les [14 étapes](docs/15_DEMONSTRATION_ENTREPRISE.md) : commandes, explications, phrases à dire et darija.
+2. Suivre les [14 étapes](docs/15_DEMONSTRATION_ENTREPRISE.md) : commandes et explications.
 3. Télécharger le **rapport PDF** à la fin. [Exemple réel](docs/exemples/rapport_reprise.pdf).
 
 | Ventes | Où elles sont au moment de la panne | Ce qui les ramène |
@@ -144,7 +144,7 @@ L'application écoute seulement sur votre ordinateur. Elle n'exécute que des op
 ```text
 backend/       serveur Python et règles de preuve      frontend/   interface React, déjà construite
 scripts/       SQL, RMAN, Bash et PowerShell           donnees/    source officielle UCI et préparation
-docs/          documentation en français et darija     guides/     cinq parties à apprendre
+docs/          documentation technique en français           livrables/  documents finaux du projet
 screenshots/   captures réelles                        tests/      tests automatiques
 ```
 
@@ -153,11 +153,9 @@ screenshots/   captures réelles                        tests/      tests automa
 |---|---|---|
 | [Installation](docs/01_INSTALLATION.md) | [Architecture](docs/02_ARCHITECTURE.md) | **[14 étapes Entreprise](docs/15_DEMONSTRATION_ENTREPRISE.md)** |
 | [Guide de l'interface](docs/03_GUIDE_INTERFACE.md) | [Simulation de panne](docs/07_SIMULATION_PANNE.md) | **[16 étapes pédagogiques](docs/06_DEMONSTRATION_COMPLETE.md)** |
-| [Commandes SQL*Plus](docs/04_COMMANDES_SQLPLUS.md) | [RESTORE et RECOVER](docs/08_RESTORE_RECOVER.md) | [Questions du professeur](docs/10_QUESTIONS_PROFESSEUR.md) |
-| [Commandes RMAN](docs/05_COMMANDES_RMAN.md) | [Les données](docs/16_DONNEES.md) | [Questions Entreprise](docs/17_QUESTIONS_ENTREPRISE.md) |
-| [Erreurs et solutions](docs/09_ERREURS_SOLUTIONS.md) | [Guide en darija](docs/13_GUIDE_DARIJA.md) | [Les cinq parties](docs/11_PARTIES.md) |
-| [GitHub pour débutants](docs/12_GUIDE_GITHUB.md) | [Tests V3](docs/18_RAPPORT_TESTS_V3.md) | [Tests du mode pédagogique](docs/14_RAPPORT_TESTS.md) |
-| **[Supervision en direct](docs/19_SUPERVISION_DIRECT.md)** | | |
+| [Commandes SQL*Plus](docs/04_COMMANDES_SQLPLUS.md) | [RESTORE et RECOVER](docs/08_RESTORE_RECOVER.md) | [Supervision en direct](docs/19_SUPERVISION_DIRECT.md) |
+| [Commandes RMAN](docs/05_COMMANDES_RMAN.md) | [Les données](docs/16_DONNEES.md) | [Tests V3](docs/18_RAPPORT_TESTS_V3.md) |
+| [Erreurs et solutions](docs/09_ERREURS_SOLUTIONS.md) | [Tests du mode pédagogique](docs/14_RAPPORT_TESTS.md) | [GitHub pour débutants](docs/12_GUIDE_GITHUB.md) |
 
 ## En cas de problème
 | Problème | Solution |

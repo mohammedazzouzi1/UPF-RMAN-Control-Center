@@ -120,7 +120,7 @@ s(H,'SQL','Remettre en ligne et vérifier les six clients',
  "Rj3ou les 6 clients kif ma kanou qbel l-panne, ma da3 ta enregistrement.",
  "Les six clients sont récupérés, sans aucune perte.")
 
-# Les cinq parties : voir docs/11_PARTIES.md
+# Regroupement des étapes en cinq blocs
 for _i in [1, 2, 3, 4]: S[_i - 1]["qui"] = "Partie 1"
 for _i in [5, 6, 7, 8]: S[_i - 1]["qui"] = "Partie 2"
 for _i in [9, 10]: S[_i - 1]["qui"] = "Partie 3"

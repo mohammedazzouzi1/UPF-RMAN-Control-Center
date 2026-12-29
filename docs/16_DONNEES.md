@@ -57,7 +57,7 @@ Oracle garde les montants d'origine en livres sterling. **Aucune donnée n'est m
 | Fichier | `donnees/taux_mad.json`, seule source du taux pour l'application et le PDF |
 
 - **Pourquoi un taux fixe ?** Pour travailler sans Internet et retrouver les mêmes chiffres à chaque démonstration.
-- **Limite à dire honnêtement :** les ventes datent de 2010-2011. Le montant en MAD est un équivalent au cours du 24/12/2026, pas la valeur de l'époque.
+- **Limite :** les ventes datent de 2010-2011. Le montant en MAD est un équivalent au cours du 24/12/2026, pas la valeur de l'époque.
 - **Un seul arrondi :** le montant exact est converti, puis arrondi au centime. La somme des lignes arrondies d'une facture peut donc différer de quelques centimes du total. Pour la facture 581587 : 3 282,78 en additionnant les lignes, 3 282,76 pour le total exact.
 - **Avant / après :** la comparaison porte sur les montants d'origine, sans arrondi. Les montants en MAD sont donc identiques aussi.
 - Au terminal, les deux colonnes `MONTANT_GBP` et `MONTANT_MAD` sont affichées.
