@@ -10,7 +10,33 @@
 
 Ce projet répond avec 541 909 lignes de ventes réelles, une vraie panne, un vrai `RESTORE`, un vrai `RECOVER` et une comparaison ligne par ligne. Tout tourne sur votre ordinateur, gratuitement, dans un laboratoire Docker isolé.
 
-**[Télécharger le ZIP](../../releases/latest/download/UPF-RMAN-Control-Center_V3.1.zip)** · [Installer](#installer-en-6-étapes) · [Démonstration](#faire-la-démonstration) · [Documentation](#documentation) · [Problèmes](#en-cas-de-problème)
+## Livrables du projet
+
+[![Vidéo de démonstration (2 min 36 s) : cliquer pour la télécharger](livrables/video/miniature.jpg)](https://github.com/mohammedazzouzi1/UPF-RMAN-Control-Center/releases/download/livrables-v3.1/DEMONSTRATION_RMAN_V3.1_FULL_HD.mp4)
+
+| Je veux | Lien |
+|---|---|
+| **Télécharger le projet complet** (tous les documents, la vidéo et le projet, environ 126 Mo) | **[ZIP complet](https://github.com/mohammedazzouzi1/UPF-RMAN-Control-Center/releases/download/livrables-v3.1/ATELIER_1_RMAN_GROUPE_4_UPF.zip)** |
+| **Regarder la vidéo de démonstration** (avec voix, 46 Mo, à ouvrir après téléchargement) | [Vidéo Full HD](https://github.com/mohammedazzouzi1/UPF-RMAN-Control-Center/releases/download/livrables-v3.1/DEMONSTRATION_RMAN_V3.1_FULL_HD.mp4) |
+| Consulter le rapport | [Rapport du projet](livrables/rapport/01_RAPPORT_PROJET.pdf) |
+| Télécharger la présentation | [PowerPoint](https://github.com/mohammedazzouzi1/UPF-RMAN-Control-Center/releases/download/livrables-v3.1/PRESENTATION_RMAN_V3.1_GROUPE_4.pptx) · [PDF](livrables/presentation/PRESENTATION_RMAN_V3.1_GROUPE_4.pdf) |
+| Consulter l'atelier étudiant | [Atelier étudiant](livrables/atelier/06_ATELIER_ETUDIANT.pdf) |
+| Accéder aux guides | [Installation](livrables/guides/04_GUIDE_INSTALLATION.pdf) · [Utilisation](livrables/guides/05_GUIDE_UTILISATION.pdf) · [Commandes et requêtes](livrables/guides/07_COMMANDES_ET_REQUETES.pdf) |
+| Voir les résultats et preuves | [Résultats des tests et de la récupération](livrables/resultats/) |
+| Voir les captures de l'application | [Captures](screenshots/) |
+| Accéder aux données originales UCI | [Online Retail (UCI)](https://archive.ics.uci.edu/dataset/352/online+retail) · [Sources et références](livrables/sources/09_SOURCES_ET_LIENS.pdf) |
+
+Vue d'ensemble : [à lire en premier](livrables/00_LIRE_EN_PREMIER.pdf).
+
+## Membres du groupe
+
+- AZZOUZI Mohammed
+- KAHHAK Abdelaziz
+- EL HAMDAOUI Reda
+- NOUR EL IDRISSI Houssam
+- JADBAN Abdallah
+
+**[Projet seul à installer (ZIP)](../../releases/latest/download/UPF-RMAN-Control-Center_V3.1.zip)** · [Installer](#installer-en-6-étapes) · [Démonstration](#faire-la-démonstration) · [Documentation](#documentation) · [Problèmes](#en-cas-de-problème)
 
 | Boutique, montants en dirhams | Pendant la panne |
 |---|---|

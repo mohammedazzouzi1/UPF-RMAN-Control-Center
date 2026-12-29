@@ -1,0 +1,488 @@
+﻿Sorties réelles d’Oracle - session n° 14 du 28 décembre 2026 (laboratoire d’essai, conteneur RMAN_G4_V31_ZIP)
+
+======================================================================
+ÉTAPE 1 : Contrôler le laboratoire
+======================================================================
+NAME      LOG_MODE     OPEN_MODE
+--------- ------------ --------------------
+XE        ARCHIVELOG   READ WRITE
+Session altered.
+L   FACTURES     LIGNES
+- ---------- ----------
+A      21423     431673
+
+======================================================================
+ÉTAPE 2 : Sauvegarde de niveau 0
+======================================================================
+Recovery Manager: Release 21.0.0.0.0 - Production on Mon Dec 28 23:52:33 2026
+Version 21.3.0.0.0
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+connected to target database: XE (DBID=3024951340)
+RMAN>
+Starting backup at 28-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=466 device type=DISK
+channel ORA_DISK_1: starting incremental level 0 datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00013 name=/opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+channel ORA_DISK_1: starting piece 1 at 28-DEC-26
+channel ORA_DISK_1: finished piece 1 at 28-DEC-26
+piece handle=/opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5t1nwd_.bkp tag=V3_N0 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:03
+Finished backup at 28-DEC-26
+Starting Control File and SPFILE Autobackup at 28-DEC-26
+piece handle=/opt/oracle/fra/XE/autobackup/2026_12_28/o1_mf_s_1253231559_om5t1r8x_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 28-DEC-26
+RMAN>
+Recovery Manager complete.
+
+======================================================================
+ÉTAPE 3 : Valider les ventes de novembre
+======================================================================
+Lot B valide : 3462 factures, 84711 lignes, 321 nouveaux clients, 48 nouveaux produits.
+Session altered.
+
+======================================================================
+ÉTAPE 4 : Sauvegarde de niveau 1
+======================================================================
+Recovery Manager: Release 21.0.0.0.0 - Production on Mon Dec 28 23:53:06 2026
+Version 21.3.0.0.0
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+connected to target database: XE (DBID=3024951340)
+RMAN>
+Starting backup at 28-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=382 device type=DISK
+channel ORA_DISK_1: starting incremental level 1 datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00013 name=/opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+channel ORA_DISK_1: starting piece 1 at 28-DEC-26
+channel ORA_DISK_1: finished piece 1 at 28-DEC-26
+piece handle=/opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5t2qyz_.bkp tag=V3_N1 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:03
+Finished backup at 28-DEC-26
+Starting Control File and SPFILE Autobackup at 28-DEC-26
+piece handle=/opt/oracle/fra/XE/autobackup/2026_12_28/o1_mf_s_1253231595_om5t2vrp_.bkp comment=NONE
+Finished Control File and SPFILE Autobackup at 28-DEC-26
+RMAN>
+Recovery Manager complete.
+
+======================================================================
+ÉTAPE 5 : Valider les dernières ventes
+======================================================================
+Lot C valide : 1015 factures, 25525 lignes, 41 nouveaux clients, 3 nouveaux produits.
+Session altered.
+Session altered.
+NUMERO DATE_FACTURE      CLIENT PAYS     LIGNES      GBP       MAD
+------ ---------------- ------- -------- ------ -------- ---------
+581587 09/12/2011 12:50   12680 France       15   249.45   3282.76
+1 row selected.
+  LIGNE CODE    PRODUIT                           QTE      GBP       MAD
+------- ------- ------------------------------- ----- -------- ---------
+ 541896 22631   CIRCUS PARADE LUNCH BOX            12    23.40    307.94
+ 541897 22556   PLASTERS IN TIN CIRCUS PARADE      12    19.80    260.57
+ 541898 22555   PLASTERS IN TIN STRONGMAN          12    19.80    260.57
+ 541899 22728   ALARM CLOCK BAKELIKE PINK           4    15.00    197.40
+ 541900 22727   ALARM CLOCK BAKELIKE RED            4    15.00    197.40
+ 541901 22726   ALARM CLOCK BAKELIKE GREEN          4    15.00    197.40
+ 541902 22730   ALARM CLOCK BAKELIKE IVORY          4    15.00    197.40
+ 541903 22367   CHILDRENS APRON SPACEBOY DESIGN     8    15.60    205.30
+ 541904 22629   SPACEBOY LUNCH BOX                 12    23.40    307.94
+ 541905 23256   CHILDRENS CUTLERY SPACEBOY          4    16.60    218.46
+ 541906 22613   PACK OF 20 SPACEBOY NAPKINS        12    10.20    134.23
+ 541907 22899   CHILDREN'S APRON DOLLY GIRL         6    12.60    165.82
+ 541908 23254   CHILDRENS CUTLERY DOLLY GIRL        4    16.60    218.46
+ 541909 23255   CHILDRENS CUTLERY CIRCUS PARADE     4    16.60    218.46
+ 541910 22138   BAKING SET 9 PIECE RETROSPOT        3    14.85    195.43
+15 rows selected.
+Session altered.
+System altered.
+
+======================================================================
+ÉTAPE 6 : Figer la référence
+======================================================================
+clients      4372 lignes  SHA-256 f6783b5eaea078932c48d1800655be497e1a7a85a4e01ab93b6f798bf6a2beb8
+produits     4070 lignes  SHA-256 950e9e1f59e939efe23185927d32467acbf4be9497633b04cb02c93e63757db3
+factures    25900 lignes  SHA-256 848d1266bad1737cf2f2b0983bc6dfb894e562ec19cb6b40ac8fcdc15b65fabf
+lignes     541909 lignes  SHA-256 635115b563c9d169655eb6c0ef749559a0e90d4d5e1db090a3327fbc0070b031
+imports         3 lignes  SHA-256 ff7aae43ba82d090b1051d88e4998e9002ca717d648c99915704a883ebdbc5ba
+Reference de la session 14 figee.
+
+======================================================================
+ÉTAPE 7 : Relire N0, N1 et les journaux
+======================================================================
+Recovery Manager: Release 21.0.0.0.0 - Production on Mon Dec 28 23:54:03 2026
+Version 21.3.0.0.0
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+connected to target database: XE (DBID=3024951340)
+RMAN>
+using target database control file instead of recovery catalog
+List of Backup Sets
+===================
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+13      Incr 0  57.59M     DISK        00:00:02     28-DEC-26
+        BP Key: 13   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5jbm4w_.bkp
+  List of Datafiles in backup set 13
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3634876    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+15      Incr 1  12.40M     DISK        00:00:01     28-DEC-26
+        BP Key: 15   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5jbyyg_.bkp
+  List of Datafiles in backup set 15
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3635803    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+17      Incr 0  71.34M     DISK        00:00:02     28-DEC-26
+        BP Key: 17   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5jkyhj_.bkp
+  List of Datafiles in backup set 17
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3636743    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+19      Incr 1  11.14M     DISK        00:00:01     28-DEC-26
+        BP Key: 19   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5jlbyx_.bkp
+  List of Datafiles in backup set 19
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3637062    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+21      Incr 0  71.34M     DISK        00:00:02     28-DEC-26
+        BP Key: 21   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5joqbq_.bkp
+  List of Datafiles in backup set 21
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3637754    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+23      Incr 1  11.27M     DISK        00:00:00     28-DEC-26
+        BP Key: 23   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5jp7dt_.bkp
+  List of Datafiles in backup set 23
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3639119    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+25      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 25   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5js73g_.bkp
+  List of Datafiles in backup set 25
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3640171    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+27      Incr 1  11.20M     DISK        00:00:00     28-DEC-26
+        BP Key: 27   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5jslv4_.bkp
+  List of Datafiles in backup set 27
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3640340    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+30      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 30   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5ksc7g_.bkp
+  List of Datafiles in backup set 30
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3646556    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+32      Incr 1  11.30M     DISK        00:00:00     28-DEC-26
+        BP Key: 32   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5ksp8b_.bkp
+  List of Datafiles in backup set 32
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3646753    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+34      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 34   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5kwnx7_.bkp
+  List of Datafiles in backup set 34
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3648597    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+36      Incr 1  11.21M     DISK        00:00:00     28-DEC-26
+        BP Key: 36   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5kx8hn_.bkp
+  List of Datafiles in backup set 36
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3648810    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+38      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 38   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5l0dv2_.bkp
+  List of Datafiles in backup set 38
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3649543    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+40      Incr 1  11.22M     DISK        00:00:00     28-DEC-26
+        BP Key: 40   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5l0oqo_.bkp
+  List of Datafiles in backup set 40
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3649783    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+42      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 42   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5l4byk_.bkp
+  List of Datafiles in backup set 42
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3650533    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+44      Incr 1  11.15M     DISK        00:00:01     28-DEC-26
+        BP Key: 44   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5l4p44_.bkp
+  List of Datafiles in backup set 44
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3650699    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+46      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 46   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5l9tpr_.bkp
+  List of Datafiles in backup set 46
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3651299    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+48      Incr 1  11.23M     DISK        00:00:00     28-DEC-26
+        BP Key: 48   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5lb7pg_.bkp
+  List of Datafiles in backup set 48
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3651495    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+50      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 50   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5lg273_.bkp
+  List of Datafiles in backup set 50
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3652334    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+52      Incr 1  11.30M     DISK        00:00:00     28-DEC-26
+        BP Key: 52   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5lgd81_.bkp
+  List of Datafiles in backup set 52
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3652502    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+54      Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 54   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5lkf2w_.bkp
+  List of Datafiles in backup set 54
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3654303    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+56      Incr 1  11.02M     DISK        00:00:00     28-DEC-26
+        BP Key: 56   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5lkrr6_.bkp
+  List of Datafiles in backup set 56
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3654395    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+74      Full    164.95M    DISK        00:00:15     28-DEC-26
+        BP Key: 74   Status: AVAILABLE  Compressed: YES  Tag: WEB_COMPLETE
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnndf_WEB_COMPLETE_om5lz5od_.bkp
+  List of Datafiles in backup set 74
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13      Full 3657683    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+116     Full    143.05M    DISK        00:00:15     28-DEC-26
+        BP Key: 116   Status: AVAILABLE  Compressed: YES  Tag: WEB_COMPLETE
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnndf_WEB_COMPLETE_om5nkhpw_.bkp
+  List of Datafiles in backup set 116
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13      Full 3678298    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+122     Incr 0  71.34M     DISK        00:00:01     28-DEC-26
+        BP Key: 122   Status: AVAILABLE  Compressed: NO  Tag: V3_N0
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5t1nwd_.bkp
+  List of Datafiles in backup set 122
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   0  Incr 3718048    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+BS Key  Type LV Size       Device Type Elapsed Time Completion Time
+------- ---- -- ---------- ----------- ------------ ---------------
+124     Incr 1  11.21M     DISK        00:00:02     28-DEC-26
+        BP Key: 124   Status: AVAILABLE  Compressed: NO  Tag: V3_N1
+        Piece Name: /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5t2qyz_.bkp
+  List of Datafiles in backup set 124
+  File LV Type Ckp SCN    Ckp Time  Abs Fuz SCN Sparse Name
+  ---- -- ---- ---------- --------- ----------- ------ ----
+  13   1  Incr 3751902    28-DEC-26              NO    /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+RMAN>
+Starting validate at 28-DEC-26
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=133 device type=DISK
+channel ORA_DISK_1: starting validation of datafile backup set
+channel ORA_DISK_1: reading from backup piece /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5t1nwd_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5t1nwd_.bkp tag=V3_N0
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: validation complete, elapsed time: 00:00:01
+channel ORA_DISK_1: starting validation of datafile backup set
+channel ORA_DISK_1: reading from backup piece /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5t2qyz_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5t2qyz_.bkp tag=V3_N1
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: validation complete, elapsed time: 00:00:01
+Finished validate at 28-DEC-26
+RMAN>
+Starting restore at 28-DEC-26
+using channel ORA_DISK_1
+channel ORA_DISK_1: scanning archived log /opt/oracle/fra/XE/archivelog/2026_12_28/o1_mf_1_35_om5t38l6_.arc
+Finished restore at 28-DEC-26
+RMAN>
+Recovery Manager complete.
+
+======================================================================
+ÉTAPE 8 : Mettre TBS_VENTES hors ligne
+======================================================================
+Controles reussis : fichier 13, niveaux 0 et 1 de la session presents.
+Tablespace altered.
+TABLESPACE_NAME                STATUS
+------------------------------ ---------
+TBS_VENTES                     OFFLINE
+1 row selected.
+Session altered.
+
+======================================================================
+ÉTAPE 9 : Simuler la perte du fichier
+======================================================================
+'/opt/oracle/oradata/XE/XEPDB1/ventes01.dbf' -> '/opt/oracle/oradata/XE/XEPDB1/ventes01.PANNE'
+total 1187900
+-rw-r----- 1 oracle oinstall 387981312 Dec 28 23:53 sysaux01.dbf
+-rw-r----- 1 oracle oinstall 293609472 Dec 28 23:53 system01.dbf
+-rw-r----- 1 oracle oinstall  36708352 Dec 28 23:53 temp01.dbf
+-rw-r----- 1 oracle oinstall 283123712 Dec 28 23:53 undotbs01.dbf
+-rw-r----- 1 oracle oinstall   5251072 Dec 28 23:51 users01.dbf
+-rw-r----- 1 oracle oinstall 209723392 Dec 28 23:53 ventes01.PANNE
+
+======================================================================
+ÉTAPE 10 : Constater l’erreur Oracle
+======================================================================
+Session altered.
+ALTER TABLESPACE tbs_ventes ONLINE
+*
+ERROR at line 1:
+ORA-01157: cannot identify/lock data file 13 - see DBWR trace file
+ORA-01110: data file 13: '/opt/oracle/oradata/XE/XEPDB1/ventes01.dbf'
+SELECT COUNT(*) FROM boutique.lignes
+                              *
+ERROR at line 1:
+ORA-00376: file 13 cannot be read at this time
+ORA-01110: data file 13: '/opt/oracle/oradata/XE/XEPDB1/ventes01.dbf'
+
+======================================================================
+ÉTAPE 11 : RESTORE
+======================================================================
+Recovery Manager: Release 21.0.0.0.0 - Production on Mon Dec 28 23:54:54 2026
+Version 21.3.0.0.0
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+connected to target database: XE (DBID=3024951340)
+RMAN>
+Starting restore at 28-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=69 device type=DISK
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00013 to /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+channel ORA_DISK_1: reading from backup piece /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5t1nwd_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd0_V3_N0_om5t1nwd_.bkp tag=V3_N0
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:07
+Finished restore at 28-DEC-26
+RMAN>
+Recovery Manager complete.
+
+======================================================================
+ÉTAPE 12 : RECOVER
+======================================================================
+Recovery Manager: Release 21.0.0.0.0 - Production on Mon Dec 28 23:55:13 2026
+Version 21.3.0.0.0
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+connected to target database: XE (DBID=3024951340)
+RMAN>
+Starting recover at 28-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=69 device type=DISK
+channel ORA_DISK_1: starting incremental datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+destination for restore of datafile 00013: /opt/oracle/oradata/XE/XEPDB1/ventes01.dbf
+channel ORA_DISK_1: reading from backup piece /opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5t2qyz_.bkp
+channel ORA_DISK_1: piece handle=/opt/oracle/fra/XE/01F61DF5197F090CE06307FEA8C03EE4/backupset/2026_12_28/o1_mf_nnnd1_V3_N1_om5t2qyz_.bkp tag=V3_N1
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+starting media recovery
+media recovery complete, elapsed time: 00:00:01
+Finished recover at 28-DEC-26
+RMAN>
+Recovery Manager complete.
+
+======================================================================
+ÉTAPE 13 : Remettre les ventes en ligne
+======================================================================
+Session altered.
+Tablespace altered.
+TABLESPACE_NAME                STATUS
+------------------------------ ---------
+TBS_VENTES                     ONLINE
+no rows selected
+NUMERO     LIGNES MONTANT_GBP MONTANT_MAD
+------ ---------- ----------- -----------
+581587         15      249.45     3282.76
+
+======================================================================
+ÉTAPE 14 : Comparer toutes les données
+======================================================================
+clients   reference    4372 | identiques    4372 | modifiees 0 | manquantes 0 | ajoutees 0
+produits  reference    4070 | identiques    4070 | modifiees 0 | manquantes 0 | ajoutees 0
+factures  reference   25900 | identiques   25900 | modifiees 0 | manquantes 0 | ajoutees 0
+lignes    reference  541909 | identiques  541909 | modifiees 0 | manquantes 0 | ajoutees 0
+imports   reference       3 | identiques       3 | modifiees 0 | manquantes 0 | ajoutees 0
+DONNEES IDENTIQUES : toutes les lignes, toutes les cles, tous les champs et tous les montants.
